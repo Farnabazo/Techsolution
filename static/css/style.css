@@ -1,0 +1,757 @@
+
+/* =====================================================
+   TECHSOLUTION S.R.L. - DESIGN SYSTEM
+   Tema scuro professionale
+   ===================================================== */
+
+
+/* =====================================================
+   1. VARIABILI GRAFICHE
+   ===================================================== */
+
+:root {
+    --ts-bg: #111820;
+    --ts-bg-alt: #151f29;
+    --ts-surface: #1b2733;
+    --ts-surface-light: #22313e;
+
+    --ts-border: #2b3a47;
+    --ts-border-light: #354654;
+
+    --ts-primary: #45a9d6;
+    --ts-primary-hover: #62bce4;
+    --ts-primary-soft: rgba(69, 169, 214, 0.12);
+
+    --ts-text: #edf3f7;
+    --ts-text-secondary: #b1bec8;
+    --ts-text-muted: #82929f;
+
+    --ts-success: #55b895;
+
+    --ts-radius-sm: 8px;
+    --ts-radius: 14px;
+    --ts-radius-lg: 22px;
+
+    --ts-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+    --ts-shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.28);
+
+    --ts-transition: 0.25s ease;
+}
+
+
+/* =====================================================
+   2. STILE GENERALE
+   ===================================================== */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 40px;
+}
+
+body.ts-site {
+    background-color: var(--ts-bg);
+    color: var(--ts-text);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+.ts-site * {
+    box-sizing: border-box;
+}
+
+.ts-site h1,
+.ts-site h2,
+.ts-site h3,
+.ts-site h4,
+.ts-site h5,
+.ts-site h6 {
+    color: var(--ts-text);
+    font-weight: 650;
+    line-height: 1.25;
+}
+
+.ts-site h1 {
+    font-size: clamp(2.5rem, 5vw, 4.2rem);
+    letter-spacing: -0.045em;
+}
+
+.ts-site h2 {
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    letter-spacing: -0.035em;
+}
+
+.ts-site h3 {
+    font-size: 1.65rem;
+}
+
+.ts-site p {
+    color: var(--ts-text-secondary);
+}
+
+.ts-site .lead {
+    color: var(--ts-text);
+    font-size: 1.2rem;
+    line-height: 1.65;
+}
+
+.ts-site a {
+    text-decoration: none;
+}
+
+.ts-site hr {
+    border-color: var(--ts-border);
+    opacity: 1;
+}
+
+
+/* =====================================================
+   3. SEZIONI PRINCIPALI
+   ===================================================== */
+
+.ts-section {
+    position: relative;
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+}
+
+.ts-section--home {
+    background-color: var(--ts-bg);
+}
+
+.ts-section--pricing {
+    background-color: var(--ts-bg-alt);
+    border-top: 1px solid var(--ts-border);
+    border-bottom: 1px solid var(--ts-border);
+}
+
+.ts-section--contacts {
+    background-color: var(--ts-bg);
+}
+
+/* Piccolo elemento decorativo per la hero */
+
+.ts-section--home > .container > .row:first-child {
+    position: relative;
+}
+
+.ts-section--home .text-uppercase {
+    color: var(--ts-primary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+}
+
+
+/* =====================================================
+   4. SIDEBAR
+   ===================================================== */
+
+.ts-sidebar {
+    width: 300px !important;
+    max-width: 85vw;
+    background-color: #17212b;
+    color: var(--ts-text);
+    border-right: 1px solid var(--ts-border);
+    box-shadow: var(--ts-shadow);
+}
+
+.ts-sidebar .offcanvas-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--ts-border);
+}
+
+.ts-sidebar .offcanvas-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.ts-sidebar .offcanvas-body {
+    padding: 1.25rem;
+}
+
+.ts-sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    color: var(--ts-text-secondary);
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.3rem;
+    border-radius: var(--ts-radius-sm);
+    font-size: 0.95rem;
+    transition: var(--ts-transition);
+}
+
+.ts-sidebar .nav-link i {
+    width: 24px;
+    color: var(--ts-primary);
+    font-size: 1.1rem;
+}
+
+.ts-sidebar .nav-link:hover {
+    color: var(--ts-text);
+    background-color: var(--ts-surface-light);
+    transform: translateX(3px);
+}
+
+.ts-sidebar hr {
+    margin: 1rem 0;
+}
+
+.ts-sidebar .border-top {
+    border-color: var(--ts-border) !important;
+}
+
+.ts-sidebar .btn-close {
+    filter: invert(1);
+    opacity: 0.7;
+}
+
+.ts-sidebar .btn-close:hover {
+    opacity: 1;
+}
+
+
+/* Pulsante hamburger */
+
+.ts-menu-toggle {
+    z-index: 1040;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--ts-surface);
+    color: var(--ts-text);
+    border: 1px solid var(--ts-border);
+
+    border-radius: 12px;
+    box-shadow: var(--ts-shadow);
+
+    transition: var(--ts-transition);
+}
+
+.ts-menu-toggle:hover,
+.ts-menu-toggle:focus {
+    background-color: var(--ts-surface-light);
+    color: var(--ts-primary);
+    border-color: var(--ts-primary);
+}
+
+.ts-menu-toggle i {
+    font-size: 1.5rem !important;
+}
+
+
+/* =====================================================
+   5. PULSANTI
+   ===================================================== */
+
+.ts-site .btn {
+    padding: 0.75rem 1.4rem;
+    border-radius: 9px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: var(--ts-transition);
+}
+
+.ts-site .btn-primary {
+    background-color: var(--ts-primary);
+    border-color: var(--ts-primary);
+    color: #0c1921;
+}
+
+.ts-site .btn-primary:hover,
+.ts-site .btn-primary:focus {
+    background-color: var(--ts-primary-hover);
+    border-color: var(--ts-primary-hover);
+    color: #0c1921;
+    transform: translateY(-2px);
+}
+
+.ts-site .btn-outline-secondary {
+    background-color: transparent;
+    border-color: var(--ts-border-light);
+    color: var(--ts-text);
+}
+
+.ts-site .btn-outline-secondary:hover,
+.ts-site .btn-outline-secondary:focus {
+    background-color: var(--ts-surface);
+    border-color: var(--ts-primary);
+    color: var(--ts-primary);
+}
+
+.ts-site .btn:focus-visible,
+.ts-site a:focus-visible {
+    outline: 3px solid var(--ts-primary);
+    outline-offset: 3px;
+}
+
+
+/* =====================================================
+   6. VISUAL TECHAPP
+   ===================================================== */
+
+.ts-visual {
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(69, 169, 214, 0.13),
+            transparent 70%
+        ),
+        var(--ts-surface);
+
+    border: 1px solid var(--ts-border);
+    border-radius: var(--ts-radius-lg);
+    padding: 3rem;
+    box-shadow: var(--ts-shadow);
+    text-align: center;
+}
+
+.ts-visual i {
+    color: var(--ts-primary);
+    margin-bottom: 1rem;
+}
+
+.ts-visual p:first-of-type {
+    color: var(--ts-text);
+    font-size: 1.25rem;
+    font-weight: 650;
+}
+
+.ts-visual--compact {
+    min-height: 260px;
+    margin-top: 1rem;
+}
+
+
+/* =====================================================
+   7. PRESENTAZIONE AZIENDA E SOFTWARE
+   ===================================================== */
+
+#azienda,
+#techapp,
+#funzionalita {
+    padding-top: 6rem !important;
+    padding-bottom: 4rem !important;
+}
+
+#azienda h2,
+#techapp h2,
+#funzionalita h2 {
+    margin-bottom: 1.5rem;
+}
+
+#azienda p,
+#techapp p {
+    max-width: 760px;
+}
+
+
+/* =====================================================
+   8. CARD
+   ===================================================== */
+
+.ts-site .card {
+    background-color: var(--ts-surface);
+    color: var(--ts-text);
+    border: 1px solid var(--ts-border);
+    border-radius: var(--ts-radius);
+    box-shadow: var(--ts-shadow);
+    transition:
+        transform var(--ts-transition),
+        border-color var(--ts-transition),
+        box-shadow var(--ts-transition);
+}
+
+.ts-site .card-title {
+    color: var(--ts-text);
+    font-weight: 650;
+}
+
+.ts-site .card-text {
+    color: var(--ts-text-secondary);
+}
+
+.ts-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(69, 169, 214, 0.55) !important;
+    box-shadow: var(--ts-shadow-hover);
+}
+
+.ts-card .card-body {
+    padding: 1.75rem;
+}
+
+.ts-card .card-body > i {
+    color: var(--ts-primary);
+}
+
+
+/* =====================================================
+   9. FUNZIONALITÀ
+   ===================================================== */
+
+#funzionalita > .text-center {
+    margin-bottom: 3rem !important;
+}
+
+#funzionalita .card {
+    height: 100%;
+}
+
+#funzionalita .card-body > i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 54px;
+    height: 54px;
+
+    background-color: var(--ts-primary-soft);
+    border-radius: 12px;
+
+    font-size: 1.65rem !important;
+}
+
+#funzionalita .card-title {
+    margin-bottom: 0.8rem;
+}
+
+#funzionalita .card-text {
+    margin-bottom: 0;
+}
+
+
+/* =====================================================
+   10. ABBONAMENTI
+   ===================================================== */
+
+.ts-plan-card {
+    max-width: 700px;
+    margin: 0 auto;
+    border-color: rgba(69, 169, 214, 0.35) !important;
+}
+
+.ts-plan-card .card-body {
+    padding: 3rem !important;
+}
+
+.ts-plan-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.ts-plan-card h2 {
+    color: var(--ts-primary);
+    font-size: 2.8rem;
+    margin: 1.5rem 0;
+}
+
+.ts-plan-card h2 small {
+    color: var(--ts-text-muted);
+    font-weight: 400;
+}
+
+.ts-plan-card ul {
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.ts-plan-card li {
+    color: var(--ts-text-secondary);
+}
+
+.ts-plan-card li i {
+    color: var(--ts-success);
+    margin-right: 0.5rem;
+}
+
+#abbonamenti .text-center.mb-5 {
+    margin-bottom: 4rem !important;
+}
+
+#abbonamenti .row.justify-content-center > .col-auto .btn {
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#abbonamenti .text-center.mt-4 span {
+    display: inline-block;
+    margin: 0 4px;
+    color: var(--ts-text-muted);
+    font-size: 0.85rem;
+}
+
+#abbonamenti .text-center.mt-4 span:first-child {
+    color: var(--ts-primary);
+}
+
+
+/* =====================================================
+   11. CONTATTI
+   ===================================================== */
+
+#contatti h2,
+#contatti h3 {
+    margin-bottom: 1.25rem;
+}
+
+#contatti h5 {
+    margin-bottom: 1rem;
+}
+
+#contatti .mt-4 p {
+    margin-bottom: 0.8rem;
+}
+
+#contatti .mt-4 p i {
+    color: var(--ts-primary);
+    margin-right: 0.6rem;
+}
+
+#contatti .d-flex.gap-3 a {
+    width: 48px;
+    height: 48px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--ts-text-secondary);
+    background-color: var(--ts-surface);
+    border: 1px solid var(--ts-border);
+    border-radius: 12px;
+
+    transition: var(--ts-transition);
+}
+
+#contatti .d-flex.gap-3 a:hover {
+    color: var(--ts-primary);
+    background-color: var(--ts-primary-soft);
+    border-color: var(--ts-primary);
+    transform: translateY(-3px);
+}
+
+
+/* =====================================================
+   12. FOOTER
+   ===================================================== */
+
+.ts-footer {
+    padding-top: 2rem;
+}
+
+.ts-footer h5 {
+    margin-bottom: 1rem;
+}
+
+.ts-footer ul li {
+    margin-bottom: 0.5rem;
+}
+
+.ts-footer a {
+    color: var(--ts-text-secondary);
+    transition: var(--ts-transition);
+}
+
+.ts-footer a:hover {
+    color: var(--ts-primary);
+}
+
+.ts-footer > p {
+    color: var(--ts-text-muted);
+    font-size: 0.9rem;
+}
+
+
+/* =====================================================
+   13. RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 991.98px) {
+
+    .ts-section {
+        padding-top: 4.5rem;
+        padding-bottom: 4.5rem;
+    }
+
+    #azienda,
+    #techapp,
+    #funzionalita {
+        padding-top: 4rem !important;
+    }
+
+    .ts-visual {
+        margin-top: 2rem;
+    }
+}
+
+
+@media (max-width: 767.98px) {
+
+    .ts-section {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+    }
+
+    .ts-site h1 {
+        font-size: 2.5rem;
+    }
+
+    .ts-site h2 {
+        font-size: 2rem;
+    }
+
+    .ts-site .lead {
+        font-size: 1.05rem;
+    }
+
+    .ts-visual {
+        min-height: 240px;
+        padding: 2rem;
+    }
+
+    .ts-visual--compact {
+        min-height: 210px;
+    }
+
+    .ts-plan-card .card-body {
+        padding: 1.75rem !important;
+    }
+
+    #abbonamenti .row.justify-content-center {
+        gap: 1rem;
+    }
+
+    #abbonamenti .row.justify-content-center > .col-auto {
+        order: 2;
+    }
+
+    #abbonamenti .row.justify-content-center > .col-md-8 {
+        order: 1;
+        width: 100%;
+    }
+
+    .ts-menu-toggle {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+
+/* =====================================================
+   14. ACCESSIBILITÀ E MOVIMENTO
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .ts-site *,
+    .ts-site *::before,
+    .ts-site *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+
+
+/* ==========================================
+   TECHAPP - SCROLL ANIMATION ABBONAMENTI
+========================================== */
+
+.ts-section--pricing {
+    position: relative;
+
+    min-height: calc(
+        100vh + var(--ts-pricing-scroll-distance, 0vh)
+    );
+
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* Contenitore che rimane ancorato alla viewport */
+
+.ts-pricing-stage {
+    position: sticky;
+    top: 0;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    z-index: 1;
+}
+
+/* Card animata */
+
+.ts-plan-card {
+    will-change: opacity, transform;
+}
+
+/* Indicatori */
+
+.ts-pricing-indicator {
+    width: 9px;
+    height: 9px;
+
+    margin: 0 5px;
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: var(--ts-border-light);
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.ts-pricing-indicator.is-active {
+    background: var(--ts-primary);
+    transform: scale(1.25);
+}
+
+.ts-pricing-indicator:focus-visible {
+    outline: 2px solid var(--ts-primary);
+    outline-offset: 4px;
+}
+
+/* Disabilitazione del pinning */
+
+.ts-pricing-no-pin .ts-pricing-stage {
+    position: relative;
+    top: auto;
+}
+
+/* Accessibilità */
+
+@media (prefers-reduced-motion: reduce) {
+    .ts-plan-card,
+    .ts-pricing-indicator {
+        transition: none !important;
+    }
+}

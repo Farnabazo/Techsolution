@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="it">
 
@@ -7,11 +8,17 @@
 
     <title>Techsolution S.r.l. | Tecnologia per la termoidraulica</title>
 
+    <!-- Bootstrap -->
     <link rel="stylesheet" href="bootstrap-5.0.2-dist/css/bootstrap.min.css">
+
+    <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="bootstrap-icons-1.13.2/bootstrap-icons.css">
+
+    <!-- Stili personalizzati Techsolution -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
+<body class="ts-site">
 
     <!-- ========================================= -->
     <!-- SIDEBAR / NAVIGAZIONE PRINCIPALE          -->
@@ -19,7 +26,7 @@
 
     <!-- Pulsante per aprire la sidebar -->
     <button
-        class="btn btn-dark position-fixed top-0 start-0 m-3"
+        class="btn btn-dark position-fixed top-0 start-0 m-3 ts-menu-toggle"
         type="button"
         data-bs-toggle="offcanvas"
         data-bs-target="#sidebar"
@@ -31,7 +38,7 @@
 
     <!-- Sidebar laterale -->
     <div
-        class="offcanvas offcanvas-start"
+        class="offcanvas offcanvas-start ts-sidebar"
         tabindex="-1"
         id="sidebar"
         aria-labelledby="sidebarLabel"
@@ -52,6 +59,7 @@
         <div class="offcanvas-body d-flex flex-column">
 
             <nav class="nav flex-column">
+
                 <a class="nav-link" href="#home" data-bs-dismiss="offcanvas">
                     <i class="bi bi-house me-2"></i> Home
                 </a>
@@ -73,9 +81,11 @@
                 <a class="nav-link" href="#prodotti" data-bs-dismiss="offcanvas">
                     <i class="bi bi-grid me-2"></i> I miei prodotti
                 </a>
+
             </nav>
 
             <div class="mt-auto pt-4 border-top">
+
                 <a href="login.html" class="nav-link">
                     <i class="bi bi-person me-2"></i> Accedi
                 </a>
@@ -83,6 +93,7 @@
                 <a href="registrazione.html" class="nav-link">
                     <i class="bi bi-person-plus me-2"></i> Registrati
                 </a>
+
             </div>
 
         </div>
@@ -100,7 +111,7 @@
         <!-- SEZIONE 1: INTRODUZIONE               -->
         <!-- ===================================== -->
 
-        <section id="home">
+        <section id="home" class="ts-section ts-section--home">
 
             <div class="container">
 
@@ -150,10 +161,14 @@
 
                         <!-- Spazio riservato al visual del prodotto -->
 
-                        <div class="text-center p-5">
+                        <div class="text-center p-5 ts-visual">
+
                             <i class="bi bi-cpu display-1"></i>
+
                             <p>TechApp</p>
+
                             <p>La tecnologia al servizio dei professionisti.</p>
+
                         </div>
 
                     </div>
@@ -240,9 +255,12 @@
 
                             <!-- Spazio riservato a schermata software -->
 
-                            <div class="text-center p-5">
+                            <div class="text-center p-5 ts-visual ts-visual--compact">
+
                                 <i class="bi bi-display display-1"></i>
+
                                 <p>Anteprima interfaccia TechApp</p>
+
                             </div>
 
                         </div>
@@ -273,7 +291,7 @@
 
                         <div class="col-md-6 col-lg-4">
 
-                            <div class="card h-100">
+                            <div class="card h-100 ts-card">
 
                                 <div class="card-body">
 
@@ -298,7 +316,7 @@
 
                         <div class="col-md-6 col-lg-4">
 
-                            <div class="card h-100">
+                            <div class="card h-100 ts-card">
 
                                 <div class="card-body">
 
@@ -323,7 +341,7 @@
 
                         <div class="col-md-6 col-lg-4">
 
-                            <div class="card h-100">
+                            <div class="card h-100 ts-card">
 
                                 <div class="card-body">
 
@@ -348,7 +366,7 @@
 
                         <div class="col-md-6 col-lg-4">
 
-                            <div class="card h-100">
+                            <div class="card h-100 ts-card">
 
                                 <div class="card-body">
 
@@ -373,7 +391,7 @@
 
                         <div class="col-md-6 col-lg-4">
 
-                            <div class="card h-100">
+                            <div class="card h-100 ts-card">
 
                                 <div class="card-body">
 
@@ -398,7 +416,7 @@
 
                         <div class="col-md-6 col-lg-4">
 
-                            <div class="card h-100">
+                            <div class="card h-100 ts-card">
 
                                 <div class="card-body">
 
@@ -453,9 +471,9 @@
         <!-- SEZIONE 2: ABBONAMENTI                -->
         <!-- ===================================== -->
 
-        <section id="abbonamenti">
+        <section id="abbonamenti" class="ts-section ts-section--pricing">
 
-            <div class="container min-vh-100 py-5">
+            <div class="container min-vh-100 py-5 ts-pricing-stage">
 
                 <div class="text-center mb-5">
 
@@ -479,11 +497,8 @@
 
                     <div class="col-auto">
 
-                        <button
-                            type="button"
-                            class="btn btn-outline-secondary"
-                            aria-label="Piano precedente"
-                        >
+                        <button type="button" class="btn btn-outline-secondary" 
+                            aria-label="Piano precedente" data-pricing-prev>
                             <i class="bi bi-chevron-left"></i>
                         </button>
 
@@ -494,25 +509,25 @@
 
                     <div class="col-md-8 col-lg-6">
 
-                        <div class="card">
+                        <div class="card ts-card ts-plan-card" data-pricing-card>
 
                             <div class="card-body p-5 text-center">
 
-                                <h3>TechApp Basic</h3>
+                                <h3 data-plan-name>TechApp Basic</h3>
 
-                                <p class="text-muted">
+                                <p class="text-muted" data-plan-description>
                                     Per il professionista che desidera
                                     iniziare a organizzare i propri impianti.
                                 </p>
 
                                 <h2>
-                                    € XX
-                                    <small class="fs-6">/ mese</small>
+                                    <span data-plan-price>€29.99</span>
+                                    <small class="fs-6" data-plan-period>/ mese</small>
                                 </h2>
 
                                 <hr>
 
-                                <ul class="list-unstyled text-start">
+                                <ul class="list-unstyled text-start" data-plan-features>
 
                                     <li class="mb-3">
                                         <i class="bi bi-check-circle"></i>
@@ -532,11 +547,11 @@
 
                                 </ul>
 
-                                <a href="#" class="btn btn-primary w-100">
+                                <a href="#" class="btn btn-primary w-100" data-plan-details-link>
                                     Scopri il piano
                                 </a>
 
-                                <a href="#" class="btn btn-outline-secondary w-100 mt-2">
+                                <a href="#" class="btn btn-outline-secondary w-100 mt-2" data-plan-cart-link>
                                     Aggiungi al carrello
                                 </a>
 
@@ -551,11 +566,8 @@
 
                     <div class="col-auto">
 
-                        <button
-                            type="button"
-                            class="btn btn-outline-secondary"
-                            aria-label="Piano successivo"
-                        >
+                        <button type="button" class="btn btn-outline-secondary"
+                            aria-label="Piano successivo" data-pricing-next>
                             <i class="bi bi-chevron-right"></i>
                         </button>
 
@@ -568,9 +580,7 @@
 
                 <div class="text-center mt-4">
 
-                    <span>●</span>
-                    <span>○</span>
-                    <span>○</span>
+                    <div class="text-center mt-4" data-pricing-indicators></div>
 
                 </div>
 
@@ -583,7 +593,7 @@
         <!-- SEZIONE 3: CONTATTI E INFORMAZIONI    -->
         <!-- ===================================== -->
 
-        <section id="contatti">
+        <section id="contatti" class="ts-section ts-section--contacts">
 
             <div class="container min-vh-100 py-5">
 
@@ -671,7 +681,7 @@
 
                 <!-- FOOTER -->
 
-                <footer>
+                <footer class="ts-footer">
 
                     <div class="row">
 
@@ -733,7 +743,9 @@
     </main>
 
 
+    <!-- Bootstrap JavaScript -->
     <script src="bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/animations/pricing-scroll.js"></script>
 
 </body>
 </html>
