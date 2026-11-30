@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Techsolution S.r.l. | Tecnologia per la termoidraulica</title>
+
+    <link rel="stylesheet" href="bootstrap-5.0.2-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="bootstrap-icons-1.13.2/bootstrap-icons.css">
+</head>
+
+<body>
+
+    <!-- ========================================= -->
+    <!-- SIDEBAR / NAVIGAZIONE PRINCIPALE          -->
+    <!-- ========================================= -->
+
+    <!-- Pulsante per aprire la sidebar -->
+    <button
+        class="btn btn-dark position-fixed top-0 start-0 m-3"
+        type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#sidebar"
+        aria-controls="sidebar"
+        aria-label="Apri il menu di navigazione"
+    >
+        <i class="bi bi-list fs-4"></i>
+    </button>
+
+    <!-- Sidebar laterale -->
+    <div
+        class="offcanvas offcanvas-start"
+        tabindex="-1"
+        id="sidebar"
+        aria-labelledby="sidebarLabel"
+    >
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="sidebarLabel">
+                Techsolution S.r.l.
+            </h5>
+
+            <button
+                type="button"
+                class="btn-close text-reset"
+                data-bs-dismiss="offcanvas"
+                aria-label="Chiudi menu"
+            ></button>
+        </div>
+
+        <div class="offcanvas-body d-flex flex-column">
+
+            <nav class="nav flex-column">
+                <a class="nav-link" href="#home" data-bs-dismiss="offcanvas">
+                    <i class="bi bi-house me-2"></i> Home
+                </a>
+
+                <a class="nav-link" href="#abbonamenti" data-bs-dismiss="offcanvas">
+                    <i class="bi bi-box-seam me-2"></i> Abbonamenti
+                </a>
+
+                <a class="nav-link" href="#contatti" data-bs-dismiss="offcanvas">
+                    <i class="bi bi-envelope me-2"></i> Contatti
+                </a>
+
+                <hr>
+
+                <a class="nav-link" href="#carrello" data-bs-dismiss="offcanvas">
+                    <i class="bi bi-cart me-2"></i> Carrello
+                </a>
+
+                <a class="nav-link" href="#prodotti" data-bs-dismiss="offcanvas">
+                    <i class="bi bi-grid me-2"></i> I miei prodotti
+                </a>
+            </nav>
+
+            <div class="mt-auto pt-4 border-top">
+                <a href="login.html" class="nav-link">
+                    <i class="bi bi-person me-2"></i> Accedi
+                </a>
+
+                <a href="registrazione.html" class="nav-link">
+                    <i class="bi bi-person-plus me-2"></i> Registrati
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ========================================= -->
+    <!-- CONTENUTO PRINCIPALE                      -->
+    <!-- ========================================= -->
+
+    <main id="main-content">
+
+
+        <!-- ===================================== -->
+        <!-- SEZIONE 1: INTRODUZIONE               -->
+        <!-- ===================================== -->
+
+        <section id="home">
+
+            <div class="container">
+
+                <!-- HERO SECTION -->
+
+                <div class="row align-items-center min-vh-100">
+
+                    <div class="col-lg-7">
+
+                        <p class="text-uppercase">
+                            Techsolution S.r.l. · Tecnologia termoidraulica
+                        </p>
+
+                        <h1>
+                            Tecnologia pensata per chi lavora
+                            ogni giorno sugli impianti.
+                        </h1>
+
+                        <p class="lead">
+                            Uniamo competenza tecnica e innovazione digitale
+                            per offrire ai professionisti della termoidraulica
+                            strumenti concreti, semplici e affidabili.
+                        </p>
+
+                        <p>
+                            Con TechApp mettiamo a disposizione una piattaforma
+                            progettata per semplificare la gestione degli
+                            impianti, organizzare le informazioni tecniche
+                            e supportare il lavoro quotidiano sul campo.
+                        </p>
+
+                        <div class="d-flex flex-wrap gap-3">
+
+                            <a href="#abbonamenti" class="btn btn-primary">
+                                Scopri TechApp
+                            </a>
+
+                            <a href="#azienda" class="btn btn-outline-secondary">
+                                Chi siamo
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-5">
+
+                        <!-- Spazio riservato al visual del prodotto -->
+
+                        <div class="text-center p-5">
+                            <i class="bi bi-cpu display-1"></i>
+                            <p>TechApp</p>
+                            <p>La tecnologia al servizio dei professionisti.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRESENTAZIONE AZIENDA -->
+
+                <div id="azienda" class="py-5">
+
+                    <div class="row">
+
+                        <div class="col-lg-8">
+
+                            <h2>
+                                Competenza tecnica, visione digitale.
+                            </h2>
+
+                            <p>
+                                Techsolution S.r.l. nasce dall'esperienza
+                                nel settore termoidraulico e dalla volontà
+                                di rendere il lavoro dei professionisti
+                                sempre più organizzato ed efficiente.
+                            </p>
+
+                            <p>
+                                Operiamo principalmente sul territorio
+                                della provincia di Varese, con un approccio
+                                concreto basato sulla qualità del lavoro,
+                                sull'attenzione alle esigenze dei clienti
+                                e sulla ricerca di soluzioni tecnologiche utili.
+                            </p>
+
+                            <p>
+                                Crediamo che l'innovazione debba essere
+                                accessibile e soprattutto utile.
+                                Per questo affianchiamo alla nostra
+                                competenza tecnica strumenti digitali
+                                progettati per rispondere a esigenze reali.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRESENTAZIONE SOFTWARE -->
+
+                <div id="techapp" class="py-5">
+
+                    <div class="row align-items-center">
+
+                        <div class="col-lg-6">
+
+                            <h2>
+                                TechApp: più controllo sui tuoi impianti.
+                            </h2>
+
+                            <p>
+                                TechApp è il software sviluppato per
+                                supportare i professionisti della
+                                termoidraulica nella gestione e nel
+                                monitoraggio degli impianti.
+                            </p>
+
+                            <p>
+                                Un unico strumento per consultare
+                                informazioni tecniche, tenere sotto
+                                controllo le proprie attività e avere
+                                a disposizione dati utili durante
+                                gli interventi.
+                            </p>
+
+                            <a href="#abbonamenti" class="btn btn-primary">
+                                Scopri gli abbonamenti
+                            </a>
+
+                        </div>
+
+                        <div class="col-lg-6">
+
+                            <!-- Spazio riservato a schermata software -->
+
+                            <div class="text-center p-5">
+                                <i class="bi bi-display display-1"></i>
+                                <p>Anteprima interfaccia TechApp</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FUNZIONALITÀ PRINCIPALI -->
+
+                <div id="funzionalita" class="py-5">
+
+                    <div class="text-center mb-5">
+
+                        <h2>
+                            Tutto ciò che serve per lavorare meglio.
+                        </h2>
+
+                        <p>
+                            Strumenti progettati intorno alle esigenze
+                            quotidiane dei professionisti.
+                        </p>
+
+                    </div>
+
+                    <div class="row g-4">
+
+                        <div class="col-md-6 col-lg-4">
+
+                            <div class="card h-100">
+
+                                <div class="card-body">
+
+                                    <i class="bi bi-thermometer-half fs-1"></i>
+
+                                    <h5 class="card-title mt-3">
+                                        Monitoraggio caldaie
+                                    </h5>
+
+                                    <p class="card-text">
+                                        Consulta le informazioni relative
+                                        alle caldaie e tieni sotto controllo
+                                        lo stato degli impianti.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6 col-lg-4">
+
+                            <div class="card h-100">
+
+                                <div class="card-body">
+
+                                    <i class="bi bi-clipboard-data fs-1"></i>
+
+                                    <h5 class="card-title mt-3">
+                                        Informazioni tecniche
+                                    </h5>
+
+                                    <p class="card-text">
+                                        Accedi alle informazioni degli
+                                        impianti e consulta i dati utili
+                                        durante il lavoro.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6 col-lg-4">
+
+                            <div class="card h-100">
+
+                                <div class="card-body">
+
+                                    <i class="bi bi-calendar-check fs-1"></i>
+
+                                    <h5 class="card-title mt-3">
+                                        Organizzazione attività
+                                    </h5>
+
+                                    <p class="card-text">
+                                        Organizza le attività e gestisci
+                                        le informazioni relative ai
+                                        tuoi interventi.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6 col-lg-4">
+
+                            <div class="card h-100">
+
+                                <div class="card-body">
+
+                                    <i class="bi bi-gear fs-1"></i>
+
+                                    <h5 class="card-title mt-3">
+                                        Supporto agli interventi
+                                    </h5>
+
+                                    <p class="card-text">
+                                        Consulta rapidamente le informazioni
+                                        necessarie durante le attività
+                                        sul campo.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6 col-lg-4">
+
+                            <div class="card h-100">
+
+                                <div class="card-body">
+
+                                    <i class="bi bi-speedometer2 fs-1"></i>
+
+                                    <h5 class="card-title mt-3">
+                                        Maggiore efficienza
+                                    </h5>
+
+                                    <p class="card-text">
+                                        Riduci la dispersione delle
+                                        informazioni e semplifica
+                                        la gestione del lavoro.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6 col-lg-4">
+
+                            <div class="card h-100">
+
+                                <div class="card-body">
+
+                                    <i class="bi bi-laptop fs-1"></i>
+
+                                    <h5 class="card-title mt-3">
+                                        Strumenti digitali
+                                    </h5>
+
+                                    <p class="card-text">
+                                        Un ambiente digitale pensato
+                                        per accompagnare il professionista
+                                        nelle attività quotidiane.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CTA FINALE PRIMA SEZIONE -->
+
+                <div class="py-5 text-center">
+
+                    <h2>
+                        Porta più tecnologia nel tuo lavoro.
+                    </h2>
+
+                    <p class="lead">
+                        Scopri quale soluzione TechApp è più adatta
+                        alle tue esigenze professionali.
+                    </p>
+
+                    <a href="#abbonamenti" class="btn btn-primary btn-lg">
+                        Esplora gli abbonamenti
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ===================================== -->
+        <!-- SEZIONE 2: ABBONAMENTI                -->
+        <!-- ===================================== -->
+
+        <section id="abbonamenti">
+
+            <div class="container min-vh-100 py-5">
+
+                <div class="text-center mb-5">
+
+                    <h2>
+                        Scegli il piano TechApp più adatto a te.
+                    </h2>
+
+                    <p class="lead">
+                        Soluzioni pensate per accompagnare
+                        professionisti e attività di diverse dimensioni.
+                    </p>
+
+                </div>
+
+
+                <!-- Contenitore piani -->
+
+                <div class="row justify-content-center align-items-center">
+
+                    <!-- Freccia piano precedente -->
+
+                    <div class="col-auto">
+
+                        <button
+                            type="button"
+                            class="btn btn-outline-secondary"
+                            aria-label="Piano precedente"
+                        >
+                            <i class="bi bi-chevron-left"></i>
+                        </button>
+
+                    </div>
+
+
+                    <!-- Piano visualizzato -->
+
+                    <div class="col-md-8 col-lg-6">
+
+                        <div class="card">
+
+                            <div class="card-body p-5 text-center">
+
+                                <h3>TechApp Basic</h3>
+
+                                <p class="text-muted">
+                                    Per il professionista che desidera
+                                    iniziare a organizzare i propri impianti.
+                                </p>
+
+                                <h2>
+                                    € XX
+                                    <small class="fs-6">/ mese</small>
+                                </h2>
+
+                                <hr>
+
+                                <ul class="list-unstyled text-start">
+
+                                    <li class="mb-3">
+                                        <i class="bi bi-check-circle"></i>
+                                        Gestione delle informazioni
+                                        sugli impianti
+                                    </li>
+
+                                    <li class="mb-3">
+                                        <i class="bi bi-check-circle"></i>
+                                        Consultazione dati tecnici
+                                    </li>
+
+                                    <li class="mb-3">
+                                        <i class="bi bi-check-circle"></i>
+                                        Strumenti di organizzazione
+                                    </li>
+
+                                </ul>
+
+                                <a href="#" class="btn btn-primary w-100">
+                                    Scopri il piano
+                                </a>
+
+                                <a href="#" class="btn btn-outline-secondary w-100 mt-2">
+                                    Aggiungi al carrello
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Freccia piano successivo -->
+
+                    <div class="col-auto">
+
+                        <button
+                            type="button"
+                            class="btn btn-outline-secondary"
+                            aria-label="Piano successivo"
+                        >
+                            <i class="bi bi-chevron-right"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Indicatori dei piani -->
+
+                <div class="text-center mt-4">
+
+                    <span>●</span>
+                    <span>○</span>
+                    <span>○</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ===================================== -->
+        <!-- SEZIONE 3: CONTATTI E INFORMAZIONI    -->
+        <!-- ===================================== -->
+
+        <section id="contatti">
+
+            <div class="container min-vh-100 py-5">
+
+                <div class="row g-5">
+
+                    <!-- Informazioni aziendali -->
+
+                    <div class="col-lg-6">
+
+                        <h2>
+                            Siamo a tua disposizione.
+                        </h2>
+
+                        <p>
+                            Hai bisogno di informazioni su TechApp,
+                            sui nostri servizi o sugli abbonamenti?
+                            Contatta Techsolution.
+                        </p>
+
+                        <div class="mt-4">
+
+                            <h5>Techsolution S.r.l.</h5>
+
+                            <p>
+                                Provincia di Varese
+                            </p>
+
+                            <p>
+                                <i class="bi bi-envelope"></i>
+                                info@techsolution.it
+                            </p>
+
+                            <p>
+                                <i class="bi bi-telephone"></i>
+                                +39 0332 XXX XXX
+                            </p>
+
+                            <p>
+                                <i class="bi bi-geo-alt"></i>
+                                Varese, Italia
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Social -->
+
+                    <div class="col-lg-6">
+
+                        <h3>
+                            Seguici
+                        </h3>
+
+                        <p>
+                            Rimani aggiornato sulle novità,
+                            sui nostri servizi e sulle soluzioni
+                            tecnologiche dedicate al settore.
+                        </p>
+
+                        <div class="d-flex gap-3">
+
+                            <a href="#" aria-label="Facebook">
+                                <i class="bi bi-facebook fs-3"></i>
+                            </a>
+
+                            <a href="#" aria-label="Instagram">
+                                <i class="bi bi-instagram fs-3"></i>
+                            </a>
+
+                            <a href="#" aria-label="LinkedIn">
+                                <i class="bi bi-linkedin fs-3"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <hr class="my-5">
+
+
+                <!-- FOOTER -->
+
+                <footer>
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+
+                            <h5>Techsolution S.r.l.</h5>
+
+                            <p>
+                                Tecnologia e competenza
+                                al servizio della termoidraulica.
+                            </p>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <h5>Link utili</h5>
+
+                            <ul class="list-unstyled">
+
+                                <li>
+                                    <a href="#home">Home</a>
+                                </li>
+
+                                <li>
+                                    <a href="#abbonamenti">Abbonamenti</a>
+                                </li>
+
+                                <li>
+                                    <a href="#contatti">Contatti</a>
+                                </li>
+
+                                <li>
+                                    <a href="#">Privacy Policy</a>
+                                </li>
+
+                                <li>
+                                    <a href="#">Cookie Policy</a>
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <p class="text-center">
+                        © 2026 Techsolution S.r.l. - Tutti i diritti riservati.
+                    </p>
+
+                </footer>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
