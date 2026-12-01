@@ -16,6 +16,7 @@
 
     <!-- Stili personalizzati Techsolution -->
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pricing-transition.css">
 </head>
 
 <body class="ts-site">
@@ -145,7 +146,7 @@
 
                         <div class="d-flex flex-wrap gap-3">
 
-                            <a href="#abbonamenti" class="btn btn-primary">
+                            <a href="#funzionalita" class="btn btn-primary">
                                 Scopri TechApp
                             </a>
 
@@ -471,11 +472,9 @@
         <!-- SEZIONE 2: ABBONAMENTI                -->
         <!-- ===================================== -->
 
-        <section id="abbonamenti" class="ts-section ts-section--pricing">
-
-            <div class="container min-vh-100 py-5 ts-pricing-stage">
-
-                <div class="text-center mb-5">
+        <section id="abbonamenti" class="ts-section ts-section--pricing ts-pricing-transition">
+            <div class="container ts-pricing-stage ts-pricing-transition-stage">
+                <div class="text-center mb-5 ts-pricing-heading" data-pricing-heading>
 
                     <h2>
                         Scegli il piano TechApp più adatto a te.
@@ -529,18 +528,18 @@
 
                                 <ul class="list-unstyled text-start" data-plan-features>
 
-                                    <li class="mb-3">
+                                    <li class="mb-3" data-pricing-feature>
                                         <i class="bi bi-check-circle"></i>
                                         Gestione delle informazioni
                                         sugli impianti
                                     </li>
 
-                                    <li class="mb-3">
+                                    <li class="mb-3" data-pricing-feature>
                                         <i class="bi bi-check-circle"></i>
                                         Consultazione dati tecnici
                                     </li>
 
-                                    <li class="mb-3">
+                                    <li class="mb-3" data-pricing-feature>
                                         <i class="bi bi-check-circle"></i>
                                         Strumenti di organizzazione
                                     </li>
@@ -628,7 +627,7 @@
 
                             <p>
                                 <i class="bi bi-telephone"></i>
-                                +39 0332 XXX XXX
+                                +39 0332 312 546
                             </p>
 
                             <p>
@@ -714,13 +713,13 @@
                                     <a href="#contatti">Contatti</a>
                                 </li>
 
-                                <li>
+                                <!-- <li>
                                     <a href="#">Privacy Policy</a>
                                 </li>
 
                                 <li>
                                     <a href="#">Cookie Policy</a>
-                                </li>
+                                </li> -->
 
                             </ul>
 
@@ -745,7 +744,7 @@
 
     <!-- Bootstrap JavaScript -->
     <script src="bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/animations/pricing-scroll.js"></script>
+    <script src="js/pricing-transition.js"></script>
 
 </body>
 </html>

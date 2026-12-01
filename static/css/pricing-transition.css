@@ -1,0 +1,159 @@
+
+/* =====================================================
+   TECHAPP - PRICING CINEMATIC TRANSITION
+   ===================================================== */
+
+/* Sezione che contiene la distanza di scroll */
+.ts-section--pricing.ts-pricing-transition {
+    min-height: 220vh;
+    padding: 0 !important;
+    position: relative;
+}
+
+/* Scena sticky */
+.ts-pricing-transition-stage {
+    position: sticky;
+    top: 0;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding-block: 3rem !important;
+    overflow: clip;
+
+    --heading-opacity: 0;
+    --heading-y: 30px;
+
+    --card-opacity: 0;
+    --card-y: 60px;
+    --card-scale: 0.96;
+    --card-glow: 0px;
+
+    --feature-opacity: 0;
+    --feature-y: 12px;
+}
+
+/* Titolo */
+.ts-pricing-heading {
+    opacity: var(--heading-opacity);
+    transform: translateY(var(--heading-y));
+    will-change: transform, opacity;
+}
+
+/* Card */
+.ts-plan-card[data-pricing-card] {
+    opacity: var(--card-opacity);
+
+    transform:
+        translateY(var(--card-y))
+        scale(var(--card-scale));
+
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, 0.2),
+        0 0 var(--card-glow)
+        rgba(69, 169, 214, 0.15);
+
+    will-change: transform, opacity;
+}
+
+/* Funzionalità */
+.ts-plan-card [data-pricing-feature] {
+    opacity: var(--feature-opacity);
+    transform: translateY(var(--feature-y));
+    will-change: transform, opacity;
+}
+
+/* Controlli del carousel */
+.ts-pricing-stage [data-pricing-prev],
+.ts-pricing-stage [data-pricing-next],
+.ts-pricing-stage [data-pricing-indicators] {
+    opacity: var(--card-opacity);
+}
+
+/* Decorazione inferiore */
+.ts-pricing-transition-stage::after {
+    content: "";
+    position: absolute;
+    bottom: 1.5rem;
+    left: 8%;
+    right: 8%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--ts-primary),
+        transparent
+    );
+
+    opacity: var(--card-opacity);
+    pointer-events: none;
+}
+
+/* Modalità statica */
+.ts-section--pricing.ts-pricing-transition-static {
+    min-height: auto;
+    padding-block: 4rem !important;
+}
+
+.ts-pricing-transition-static .ts-pricing-transition-stage {
+    position: relative;
+    min-height: auto;
+    overflow: visible;
+}
+
+.ts-pricing-transition-static .ts-pricing-heading,
+.ts-pricing-transition-static .ts-plan-card,
+.ts-pricing-transition-static [data-pricing-feature],
+.ts-pricing-transition-static [data-pricing-prev],
+.ts-pricing-transition-static [data-pricing-next],
+.ts-pricing-transition-static [data-pricing-indicators] {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+}
+
+.ts-pricing-transition-static .ts-plan-card {
+    box-shadow: var(--ts-shadow);
+}
+
+.ts-pricing-transition-static .ts-pricing-transition-stage::after {
+    display: none;
+}
+
+/* Tablet e smartphone */
+@media (max-width: 767.98px) {
+    .ts-section--pricing.ts-pricing-transition,
+    .ts-section--pricing.ts-pricing-transition-static {
+        min-height: auto;
+        padding-block: 3.5rem !important;
+    }
+
+    .ts-pricing-transition-stage {
+        position: relative;
+        min-height: auto;
+        padding-block: 0 !important;
+        overflow: visible;
+    }
+
+    .ts-pricing-heading,
+    .ts-plan-card,
+    [data-pricing-feature] {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Accessibilità */
+@media (prefers-reduced-motion: reduce) {
+    .ts-pricing-heading,
+    .ts-plan-card,
+    [data-pricing-feature] {
+        opacity: 1 !important;
+        transform: none !important;
+        will-change: auto !important;
+    }
+}
