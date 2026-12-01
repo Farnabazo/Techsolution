@@ -57,3 +57,5 @@ temp/
 
 # Optional: package manager files
 # (Do not ignore package-lock.json, yarn.lock or pnpm-lock.yaml)
+
+*.zip
