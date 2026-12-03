@@ -157,3 +157,46 @@
         will-change: auto !important;
     }
 }
+
+
+/* Stato dei piani non selezionati e indicatori carousel */
+.ts-pricing-stage [data-pricing-card][hidden] {
+    display: none !important;
+}
+
+.ts-pricing-stage [data-pricing-indicators] {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.ts-pricing-stage .ts-pricing-indicator {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ts-text-muted);
+    opacity: 0.45;
+    cursor: pointer;
+    transition: opacity 180ms ease, transform 180ms ease, background 180ms ease;
+}
+
+.ts-pricing-stage .ts-pricing-indicator.active {
+    background: var(--ts-primary);
+    opacity: 1;
+    transform: scale(1.25);
+}
+
+.ts-pricing-stage [data-pricing-prev]:disabled,
+.ts-pricing-stage [data-pricing-next]:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ts-pricing-stage .ts-pricing-indicator {
+        transition: none;
+    }
+}

@@ -36,6 +36,70 @@
         return t * t * (3 - 2 * t);
     };
 
+
+    /* =================================================
+       NAVIGAZIONE ABBONAMENTI
+       ================================================= */
+    const pricingCards = Array.from(
+        stage.querySelectorAll('[data-pricing-card]')
+    );
+    const previousButton = stage.querySelector('[data-pricing-prev]');
+    const nextButton = stage.querySelector('[data-pricing-next]');
+    const indicators = stage.querySelector('[data-pricing-indicators]');
+    let currentPlan = 0;
+
+    function showPlan(index) {
+        if (!pricingCards.length) return;
+
+        currentPlan = (index + pricingCards.length) % pricingCards.length;
+
+        pricingCards.forEach((card, cardIndex) => {
+            const isActive = cardIndex === currentPlan;
+            card.hidden = !isActive;
+            card.setAttribute('aria-hidden', String(!isActive));
+        });
+
+        if (indicators) {
+            indicators.querySelectorAll('button').forEach((button, buttonIndex) => {
+                const isActive = buttonIndex === currentPlan;
+                button.classList.toggle('active', isActive);
+                button.setAttribute('aria-current', isActive ? 'true' : 'false');
+            });
+        }
+    }
+
+    if (pricingCards.length > 1) {
+        if (indicators) {
+            indicators.replaceChildren();
+
+            pricingCards.forEach((card, index) => {
+                const name = card.querySelector('[data-plan-name]')?.textContent.trim()
+                    || `Piano ${index + 1}`;
+                const indicator = document.createElement('button');
+
+                indicator.type = 'button';
+                indicator.className = 'ts-pricing-indicator';
+                indicator.setAttribute('aria-label', `Mostra ${name}`);
+                indicator.addEventListener('click', () => showPlan(index));
+
+                indicators.appendChild(indicator);
+            });
+        }
+
+        previousButton?.addEventListener('click', () => {
+            showPlan(currentPlan - 1);
+        });
+
+        nextButton?.addEventListener('click', () => {
+            showPlan(currentPlan + 1);
+        });
+
+        showPlan(0);
+    } else {
+        previousButton?.setAttribute('disabled', '');
+        nextButton?.setAttribute('disabled', '');
+    }
+
     function setStaticMode() {
         active = false;
 
