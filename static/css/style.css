@@ -113,7 +113,7 @@ body.ts-site {
 .ts-section {
     position: relative;
     padding-top: 6rem;
-    padding-bottom: 6rem;
+    padding-bottom: 3rem;
 }
 
 .ts-section--home {

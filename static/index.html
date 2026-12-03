@@ -26,49 +26,31 @@
     <!-- ========================================= -->
 
     <!-- Pulsante per aprire la sidebar -->
-    <button
-        class="btn btn-dark position-fixed top-0 start-0 m-3 ts-menu-toggle"
-        type="button"
-        data-bs-toggle="offcanvas"
-        data-bs-target="#sidebar"
-        aria-controls="sidebar"
-        aria-label="Apri il menu di navigazione"
-    >
+    <button class="btn btn-dark position-fixed top-0 start-0 m-3 ts-menu-toggle"
+    type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar"
+    aria-controls="sidebar" aria-label="Apri il menu di navigazione">
         <i class="bi bi-list fs-4"></i>
     </button>
 
     <!-- Sidebar laterale -->
-    <div
-        class="offcanvas offcanvas-start ts-sidebar"
-        tabindex="-1"
-        id="sidebar"
-        aria-labelledby="sidebarLabel"
-    >
+    <div class="offcanvas offcanvas-start ts-sidebar" tabindex="-1"
+    id="sidebar" aria-labelledby="sidebarLabel">
         <div class="offcanvas-header">
             <h5 class="offcanvas-title" id="sidebarLabel">
                 Techsolution S.r.l.
             </h5>
-
-            <button
-                type="button"
-                class="btn-close text-reset"
-                data-bs-dismiss="offcanvas"
-                aria-label="Chiudi menu"
-            ></button>
+            <button type="button" class="btn-close text-reset" 
+            data-bs-dismiss="offcanvas" aria-label="Chiudi menu"></button>
         </div>
 
         <div class="offcanvas-body d-flex flex-column">
-
             <nav class="nav flex-column">
-
                 <a class="nav-link" href="#home" data-bs-dismiss="offcanvas">
                     <i class="bi bi-house me-2"></i> Home
                 </a>
-
-                <a class="nav-link" href="#abbonamenti" data-bs-dismiss="offcanvas">
+                <a class="nav-link" href="#abbonamenti" data-pricing-complete-link data-bs-dismiss="offcanvas">
                     <i class="bi bi-box-seam me-2"></i> Abbonamenti
                 </a>
-
                 <a class="nav-link" href="#contatti" data-bs-dismiss="offcanvas">
                     <i class="bi bi-envelope me-2"></i> Contatti
                 </a>
@@ -78,28 +60,21 @@
                 <a class="nav-link" href="#carrello" data-bs-dismiss="offcanvas">
                     <i class="bi bi-cart me-2"></i> Carrello
                 </a>
-
                 <a class="nav-link" href="#prodotti" data-bs-dismiss="offcanvas">
                     <i class="bi bi-grid me-2"></i> I miei prodotti
                 </a>
-
             </nav>
-
             <div class="mt-auto pt-4 border-top">
-
                 <a href="login.html" class="nav-link">
                     <i class="bi bi-person me-2"></i> Accedi
                 </a>
-
                 <a href="registrazione.html" class="nav-link">
                     <i class="bi bi-person-plus me-2"></i> Registrati
                 </a>
-
             </div>
-
         </div>
-    </div>
 
+    </div>
 
     <!-- ========================================= -->
     <!-- CONTENUTO PRINCIPALE                      -->
@@ -113,89 +88,64 @@
         <!-- ===================================== -->
 
         <section id="home" class="ts-section ts-section--home">
-
             <div class="container">
 
                 <!-- HERO SECTION -->
-
-                <div class="row align-items-center min-vh-100">
-
+                <div class="row align-items-center">
                     <div class="col-lg-7">
-
                         <p class="text-uppercase">
                             Techsolution S.r.l. · Tecnologia termoidraulica
                         </p>
-
                         <h1>
                             Tecnologia pensata per chi lavora
                             ogni giorno sugli impianti.
                         </h1>
-
                         <p class="lead">
                             Uniamo competenza tecnica e innovazione digitale
                             per offrire ai professionisti della termoidraulica
                             strumenti concreti, semplici e affidabili.
                         </p>
-
                         <p>
                             Con TechApp mettiamo a disposizione una piattaforma
                             progettata per semplificare la gestione degli
                             impianti, organizzare le informazioni tecniche
                             e supportare il lavoro quotidiano sul campo.
                         </p>
-
                         <div class="d-flex flex-wrap gap-3">
 
                             <a href="#funzionalita" class="btn btn-primary">
                                 Scopri TechApp
                             </a>
-
                             <a href="#azienda" class="btn btn-outline-secondary">
                                 Chi siamo
                             </a>
-
                         </div>
-
                     </div>
 
                     <div class="col-lg-5">
 
                         <!-- Spazio riservato al visual del prodotto -->
-
                         <div class="text-center p-5 ts-visual">
-
                             <i class="bi bi-cpu display-1"></i>
-
                             <p>TechApp</p>
-
                             <p>La tecnologia al servizio dei professionisti.</p>
-
                         </div>
-
                     </div>
-
                 </div>
 
-
                 <!-- PRESENTAZIONE AZIENDA -->
-
                 <div id="azienda" class="py-5">
-
                     <div class="row">
-
                         <div class="col-lg-8">
-
                             <h2>
                                 Competenza tecnica, visione digitale.
                             </h2>
-
                             <p>
                                 Techsolution S.r.l. nasce dall'esperienza
                                 nel settore termoidraulico e dalla volontà
                                 di rendere il lavoro dei professionisti
                                 sempre più organizzato ed efficiente.
                             </p>
-
                             <p>
                                 Operiamo principalmente sul territorio
                                 della provincia di Varese, con un approccio
@@ -203,7 +153,6 @@
                                 sull'attenzione alle esigenze dei clienti
                                 e sulla ricerca di soluzioni tecnologiche utili.
                             </p>
-
                             <p>
                                 Crediamo che l'innovazione debba essere
                                 accessibile e soprattutto utile.
@@ -211,33 +160,23 @@
                                 competenza tecnica strumenti digitali
                                 progettati per rispondere a esigenze reali.
                             </p>
-
                         </div>
-
                     </div>
-
                 </div>
 
-
                 <!-- PRESENTAZIONE SOFTWARE -->
-
                 <div id="techapp" class="py-5">
-
                     <div class="row align-items-center">
-
-                        <div class="col-lg-6">
-
+                        <div class="col">
                             <h2>
                                 TechApp: più controllo sui tuoi impianti.
                             </h2>
-
                             <p>
                                 TechApp è il software sviluppato per
                                 supportare i professionisti della
                                 termoidraulica nella gestione e nel
                                 monitoraggio degli impianti.
                             </p>
-
                             <p>
                                 Un unico strumento per consultare
                                 informazioni tecniche, tenere sotto
@@ -245,16 +184,12 @@
                                 a disposizione dati utili durante
                                 gli interventi.
                             </p>
-
-                            <a href="#abbonamenti" class="btn btn-primary">
+                            <a href="#abbonamenti" class="btn btn-primary" data-pricing-complete-link>
                                 Scopri gli abbonamenti
                             </a>
-
                         </div>
 
-                        <div class="col-lg-6">
-
-                            <!-- Spazio riservato a schermata software -->
+                        <!-- <div class="col-lg-6">
 
                             <div class="text-center p-5 ts-visual ts-visual--compact">
 
@@ -264,7 +199,7 @@
 
                             </div>
 
-                        </div>
+                        </div> -->
 
                     </div>
 
@@ -426,47 +361,32 @@
                                     <h5 class="card-title mt-3">
                                         Strumenti digitali
                                     </h5>
-
                                     <p class="card-text">
                                         Un ambiente digitale pensato
                                         per accompagnare il professionista
                                         nelle attività quotidiane.
                                     </p>
-
                                 </div>
-
                             </div>
-
                         </div>
-
                     </div>
-
                 </div>
 
-
                 <!-- CTA FINALE PRIMA SEZIONE -->
-
                 <div class="py-5 text-center">
-
                     <h2>
                         Porta più tecnologia nel tuo lavoro.
                     </h2>
-
                     <p class="lead">
                         Scopri quale soluzione TechApp è più adatta
                         alle tue esigenze professionali.
                     </p>
-
-                    <a href="#abbonamenti" class="btn btn-primary btn-lg">
+                    <a href="#abbonamenti data-pricing-complete-link" class="btn btn-primary btn-lg">
                         Esplora gli abbonamenti
                     </a>
-
                 </div>
-
             </div>
-
         </section>
-
 
         <!-- ===================================== -->
         <!-- SEZIONE 2: ABBONAMENTI                -->
@@ -475,116 +395,118 @@
         <section id="abbonamenti" class="ts-section ts-section--pricing ts-pricing-transition">
             <div class="container ts-pricing-stage ts-pricing-transition-stage">
                 <div class="text-center mb-5 ts-pricing-heading" data-pricing-heading>
-
                     <h2>
                         Scegli il piano TechApp più adatto a te.
                     </h2>
-
                     <p class="lead">
                         Soluzioni pensate per accompagnare
                         professionisti e attività di diverse dimensioni.
                     </p>
-
                 </div>
 
-
                 <!-- Contenitore piani -->
-
                 <div class="row justify-content-center align-items-center">
 
                     <!-- Freccia piano precedente -->
-
                     <div class="col-auto">
-
                         <button type="button" class="btn btn-outline-secondary" 
                             aria-label="Piano precedente" data-pricing-prev>
                             <i class="bi bi-chevron-left"></i>
                         </button>
-
                     </div>
 
-
                     <!-- Piano visualizzato -->
-
                     <div class="col-md-8 col-lg-6">
-
                         <div class="card ts-card ts-plan-card" data-pricing-card>
-
                             <div class="card-body p-5 text-center">
-
                                 <h3 data-plan-name>TechApp Basic</h3>
-
                                 <p class="text-muted" data-plan-description>
                                     Per il professionista che desidera
                                     iniziare a organizzare i propri impianti.
                                 </p>
-
                                 <h2>
-                                    <span data-plan-price>€29.99</span>
+                                    <span data-plan-price>€19.90</span>
                                     <small class="fs-6" data-plan-period>/ mese</small>
                                 </h2>
 
                                 <hr>
 
                                 <ul class="list-unstyled text-start" data-plan-features>
-
                                     <li class="mb-3" data-pricing-feature>
                                         <i class="bi bi-check-circle"></i>
                                         Gestione delle informazioni
                                         sugli impianti
                                     </li>
-
                                     <li class="mb-3" data-pricing-feature>
                                         <i class="bi bi-check-circle"></i>
                                         Consultazione dati tecnici
                                     </li>
-
                                     <li class="mb-3" data-pricing-feature>
                                         <i class="bi bi-check-circle"></i>
                                         Strumenti di organizzazione
                                     </li>
-
                                 </ul>
-
                                 <a href="#" class="btn btn-primary w-100" data-plan-details-link>
                                     Scopri il piano
                                 </a>
-
                                 <a href="#" class="btn btn-outline-secondary w-100 mt-2" data-plan-cart-link>
                                     Aggiungi al carrello
                                 </a>
-
                             </div>
-
                         </div>
-
                     </div>
 
+                    <!-- <div class="card ts-card ts-plan-card" data-pricing-card>
+                        <div class="card-body p-5 text-center">
+                            <h3 data-plan-name>TechApp Premium</h3>
+                            <p class="text-muted" data-plan-description>
+                            Per il professionista che desidera
+                            iniziare a organizzare i propri impianti.
+                            </p>    
+                            <h2>
+                                <span data-plan-price>€19.90</span>
+                                <small class="fs-6" data-plan-period>/ mese</small>
+                            </h2>
+                            <hr>
+                                <ul class="list-unstyled text-start" data-plan-features>
+                                    <li class="mb-3" data-pricing-feature>
+                                        <i class="bi bi-check-circle"></i>
+                                        Gestione delle informazioni
+                                        sugli impianti
+                                    </li>
+                                    <li class="mb-3" data-pricing-feature>
+                                        <i class="bi bi-check-circle"></i>
+                                        Consultazione dati tecnici
+                                    </li>
+                                    <li class="mb-3" data-pricing-feature>
+                                        <i class="bi bi-check-circle"></i>
+                                        Strumenti di organizzazione
+                                    </li>
+                                </ul>
+                                <a href="#" class="btn btn-primary w-100" data-plan-details-link>
+                                    Scopri il piano
+                                </a>
+                                <a href="#" class="btn btn-outline-secondary w-100 mt-2" data-plan-cart-link>
+                                    Aggiungi al carrello
+                                </a>
+                            </div>
+                        </div>
+                    </div> -->
 
                     <!-- Freccia piano successivo -->
-
                     <div class="col-auto">
-
                         <button type="button" class="btn btn-outline-secondary"
                             aria-label="Piano successivo" data-pricing-next>
                             <i class="bi bi-chevron-right"></i>
                         </button>
-
                     </div>
-
                 </div>
-
 
                 <!-- Indicatori dei piani -->
-
                 <div class="text-center mt-4">
-
                     <div class="text-center mt-4" data-pricing-indicators></div>
-
                 </div>
-
             </div>
-
         </section>
 
 
@@ -594,7 +516,7 @@
 
         <section id="contatti" class="ts-section ts-section--contacts">
 
-            <div class="container min-vh-100 py-5">
+            <div class="container ">
 
                 <div class="row g-5">
 
@@ -656,17 +578,17 @@
 
                         <div class="d-flex gap-3">
 
-                            <a href="#" aria-label="Facebook">
+                            <!-- <a href="#" aria-label="Facebook">
                                 <i class="bi bi-facebook fs-3"></i>
-                            </a>
+                            </a> -->
 
                             <a href="#" aria-label="Instagram">
                                 <i class="bi bi-instagram fs-3"></i>
                             </a>
 
-                            <a href="#" aria-label="LinkedIn">
+                            <!-- <a href="#" aria-label="LinkedIn">
                                 <i class="bi bi-linkedin fs-3"></i>
-                            </a>
+                            </a> -->
 
                         </div>
 
@@ -694,19 +616,15 @@
                             </p>
 
                         </div>
-
                         <div class="col-md-6">
-
                             <h5>Link utili</h5>
-
                             <ul class="list-unstyled">
-
                                 <li>
                                     <a href="#home">Home</a>
                                 </li>
 
                                 <li>
-                                    <a href="#abbonamenti">Abbonamenti</a>
+                                    <a href="#abbonamenti" data-pricing-complete-link>Abbonamenti</a>
                                 </li>
 
                                 <li>
@@ -720,25 +638,16 @@
                                 <li>
                                     <a href="#">Cookie Policy</a>
                                 </li> -->
-
                             </ul>
-
                         </div>
-
                     </div>
-
                     <hr>
-
                     <p class="text-center">
                         © 2026 Techsolution S.r.l. - Tutti i diritti riservati.
                     </p>
-
                 </footer>
-
             </div>
-
         </section>
-
     </main>
 
 

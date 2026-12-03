@@ -197,4 +197,37 @@
     /* Inizializzazione */
     refreshMode();
 
+    document.querySelectorAll('[data-pricing-complete-link]')
+    .forEach(link => {
+
+        link.addEventListener('click', event => {
+
+            event.preventDefault();
+
+            const totalScroll = Math.max(
+                1,
+                section.offsetHeight - stage.offsetHeight
+            );
+
+            const target =
+                section.getBoundingClientRect().top +
+                window.scrollY +
+                totalScroll;
+
+            window.scrollTo({
+                top: target,
+                // behavior: 'smooth'
+                behavior: 'instant'
+            });
+
+            history.replaceState(
+                null,
+                '',
+                '#abbonamenti'
+            );
+
+        });
+
+    });
+
 })();
