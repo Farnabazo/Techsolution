@@ -53,6 +53,17 @@
     let isPlanAnimating = false;
     let carouselViewport = null;
 
+    // Calcola l'altezza effettivamente occupata dalla card,
+    // considerando translateY e scale applicati durante lo scroll.
+    function getVisibleCardHeight(card) {
+        const viewportRect = carouselViewport.getBoundingClientRect();
+        const cardRect = card.getBoundingClientRect();
+
+        return Math.ceil(
+            cardRect.bottom - viewportRect.top
+        ) + 3;
+    }
+
     // Crea automaticamente la viewport che contiene tutte le card
     if (pricingCards.length) {
         const cardsParent = pricingCards[0].parentElement;
@@ -71,7 +82,7 @@
         pricingCards[0].hidden = false;
         pricingCards[0].setAttribute('aria-hidden', 'false');
 
-        carouselViewport.style.height = `${pricingCards[0].offsetHeight}px`;
+        carouselViewport.style.height = `${getVisibleCardHeight(pricingCards[0])}px`;
     }
 
     function updatePlanIndicators() {
@@ -108,11 +119,9 @@
 
         outgoingCard.setAttribute('aria-hidden', 'true');
 
-        const oldHeight =
-            carouselViewport.getBoundingClientRect().height;
+        const oldHeight = carouselViewport.offsetHeight;
 
-        const newHeight =
-            incomingCard.getBoundingClientRect().height;
+        const newHeight = getVisibleCardHeight(incomingCard);
 
         const travel = direction >= 0 ? 1 : -1;
         const duration = reducedMotionQuery.matches ? 0 : 480;
@@ -235,8 +244,7 @@
         const activeCard = pricingCards[currentPlan];
 
         if (activeCard) {
-            carouselViewport.style.height =
-                `${activeCard.getBoundingClientRect().height}px`;
+            carouselViewport.style.height = `${getVisibleCardHeight(activeCard)}px`;
         }
     }, { passive: true });
 
@@ -353,6 +361,16 @@
             '--feature-y',
             `${(1 - features) * 12}px`
         );
+
+        /* Aggiornamento altezza viewport durante lo scroll */
+        if (carouselViewport && !isPlanAnimating) {
+            const activeCard = pricingCards[currentPlan];
+
+            if (activeCard && !activeCard.hidden) {
+                carouselViewport.style.height =
+                    `${getVisibleCardHeight(activeCard)}px`;
+            }
+        }
     }
 
     function scheduleUpdate() {
