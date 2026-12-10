@@ -40,65 +40,205 @@
     /* =================================================
        NAVIGAZIONE ABBONAMENTI
        ================================================= */
+
     const pricingCards = Array.from(
         stage.querySelectorAll('[data-pricing-card]')
     );
+
     const previousButton = stage.querySelector('[data-pricing-prev]');
     const nextButton = stage.querySelector('[data-pricing-next]');
     const indicators = stage.querySelector('[data-pricing-indicators]');
+
     let currentPlan = 0;
+    let isPlanAnimating = false;
+    let carouselViewport = null;
 
-    function showPlan(index) {
-        if (!pricingCards.length) return;
+    // Crea automaticamente la viewport che contiene tutte le card
+    if (pricingCards.length) {
+        const cardsParent = pricingCards[0].parentElement;
 
-        currentPlan = (index + pricingCards.length) % pricingCards.length;
+        carouselViewport = document.createElement('div');
+        carouselViewport.className = 'ts-pricing-carousel-viewport';
 
-        pricingCards.forEach((card, cardIndex) => {
-            const isActive = cardIndex === currentPlan;
-            card.hidden = !isActive;
-            card.setAttribute('aria-hidden', String(!isActive));
+        cardsParent.insertBefore(carouselViewport, pricingCards[0]);
+
+        pricingCards.forEach(card => {
+            carouselViewport.appendChild(card);
+            card.hidden = true;
+            card.setAttribute('aria-hidden', 'true');
         });
 
-        if (indicators) {
-            indicators.querySelectorAll('button').forEach((button, buttonIndex) => {
+        pricingCards[0].hidden = false;
+        pricingCards[0].setAttribute('aria-hidden', 'false');
+
+        carouselViewport.style.height = `${pricingCards[0].offsetHeight}px`;
+    }
+
+    function updatePlanIndicators() {
+        if (!indicators) return;
+
+        indicators.querySelectorAll('button').forEach(
+            (button, buttonIndex) => {
                 const isActive = buttonIndex === currentPlan;
+
                 button.classList.toggle('active', isActive);
-                button.setAttribute('aria-current', isActive ? 'true' : 'false');
-            });
+
+                button.setAttribute(
+                    'aria-current',
+                    isActive ? 'true' : 'false'
+                );
+            }
+        );
+    }
+
+    function showPlan(index, direction = 1) {
+        if (!pricingCards.length || isPlanAnimating) return;
+
+        const nextPlan =
+            (index + pricingCards.length) % pricingCards.length;
+
+        if (nextPlan === currentPlan) return;
+
+        const outgoingCard = pricingCards[currentPlan];
+        const incomingCard = pricingCards[nextPlan];
+
+        // Mostra la card entrante prima di misurarla
+        incomingCard.hidden = false;
+        incomingCard.setAttribute('aria-hidden', 'false');
+
+        outgoingCard.setAttribute('aria-hidden', 'true');
+
+        const oldHeight =
+            carouselViewport.getBoundingClientRect().height;
+
+        const newHeight =
+            incomingCard.getBoundingClientRect().height;
+
+        const travel = direction >= 0 ? 1 : -1;
+        const duration = reducedMotionQuery.matches ? 0 : 480;
+
+        currentPlan = nextPlan;
+        updatePlanIndicators();
+
+        // Modalità senza animazione
+        if (!duration) {
+            outgoingCard.hidden = true;
+            incomingCard.hidden = false;
+            carouselViewport.style.height = `${newHeight}px`;
+            return;
         }
+
+        isPlanAnimating = true;
+
+        const easing = 'cubic-bezier(0.22, 0.75, 0.25, 1)';
+        
+        // Nasconde immediatamente il piano precedente
+        outgoingCard.hidden = true;
+
+        // Anima soltanto il piano entrante
+        const incomingAnimation = incomingCard.animate(
+            [
+                { translate: `${travel * 100}% 0` },
+                { translate: '0 0' }
+            ],
+            {
+                duration,
+                easing,
+                fill: 'both'
+            }
+        );
+
+        // Adatta contemporaneamente l'altezza del contenitore
+        const heightAnimation = carouselViewport.animate(
+            [
+                { height: `${oldHeight}px` },
+                { height: `${newHeight}px` }
+            ],
+            {
+                duration,
+                easing,
+                fill: 'both'
+            }
+        );
+
+        Promise.all([
+            incomingAnimation.finished,
+            heightAnimation.finished
+        ]).then(() => {
+
+            incomingAnimation.cancel();
+            heightAnimation.cancel();
+
+            carouselViewport.style.height = `${newHeight}px`;
+
+            isPlanAnimating = false;
+
+        }).catch(() => {
+            isPlanAnimating = false;
+        });
+
     }
 
     if (pricingCards.length > 1) {
+
         if (indicators) {
             indicators.replaceChildren();
 
             pricingCards.forEach((card, index) => {
-                const name = card.querySelector('[data-plan-name]')?.textContent.trim()
+                const name =
+                    card.querySelector('[data-plan-name]')
+                        ?.textContent.trim()
                     || `Piano ${index + 1}`;
+
                 const indicator = document.createElement('button');
 
                 indicator.type = 'button';
                 indicator.className = 'ts-pricing-indicator';
-                indicator.setAttribute('aria-label', `Mostra ${name}`);
-                indicator.addEventListener('click', () => showPlan(index));
+
+                indicator.setAttribute(
+                    'aria-label',
+                    `Mostra ${name}`
+                );
+
+                indicator.addEventListener('click', () => {
+                    if (isPlanAnimating || index === currentPlan) return;
+
+                    showPlan(
+                        index,
+                        index > currentPlan ? 1 : -1
+                    );
+                });
 
                 indicators.appendChild(indicator);
             });
         }
 
         previousButton?.addEventListener('click', () => {
-            showPlan(currentPlan - 1);
+            showPlan(currentPlan - 1, -1);
         });
 
         nextButton?.addEventListener('click', () => {
-            showPlan(currentPlan + 1);
+            showPlan(currentPlan + 1, 1);
         });
 
-        showPlan(0);
+        updatePlanIndicators();
+
     } else {
         previousButton?.setAttribute('disabled', '');
         nextButton?.setAttribute('disabled', '');
     }
+
+    // Aggiorna l'altezza dopo resize e cambiamenti responsive
+    window.addEventListener('resize', () => {
+        if (!carouselViewport || isPlanAnimating) return;
+
+        const activeCard = pricingCards[currentPlan];
+
+        if (activeCard) {
+            carouselViewport.style.height =
+                `${activeCard.getBoundingClientRect().height}px`;
+        }
+    }, { passive: true });
 
     function setStaticMode() {
         active = false;
@@ -293,5 +433,82 @@
         });
 
     });
+
+        /* =================================================
+       MODAL DETTAGLI ABBONAMENTO
+       ================================================= */
+
+    const planModalElement = document.querySelector(
+        '#planDetailsModal'
+    );
+
+    if (planModalElement) {
+
+        const planModal = new bootstrap.Modal(
+            planModalElement
+        );
+
+        const modalName = planModalElement.querySelector(
+            '[data-modal-plan-name]'
+        );
+
+        const modalDescription = planModalElement.querySelector(
+            '[data-modal-plan-description]'
+        );
+
+        const modalPrice = planModalElement.querySelector(
+            '[data-modal-plan-price]'
+        );
+
+        const modalPeriod = planModalElement.querySelector(
+            '[data-modal-plan-period]'
+        );
+
+        // Event delegation: funziona per tutte le card
+        stage.addEventListener('click', event => {
+
+            const detailsButton = event.target.closest(
+                '[data-plan-details-link]'
+            );
+
+            if (!detailsButton) return;
+
+            event.preventDefault();
+
+            const card = detailsButton.closest(
+                '[data-pricing-card]'
+            );
+
+            if (!card) return;
+
+            // Recupera i dati direttamente dalla card
+            const name = card.querySelector(
+                '[data-plan-name]'
+            )?.textContent.trim() || '';
+
+            const description = card.querySelector(
+                '[data-plan-description]'
+            )?.textContent.trim() || '';
+
+            const price = card.querySelector(
+                '[data-plan-price]'
+            )?.textContent.trim() || '';
+
+            const period = card.querySelector(
+                '[data-plan-period]'
+            )?.textContent.trim() || '';
+
+            // Aggiorna il contenuto del modal
+            modalName.textContent = name;
+            modalDescription.textContent = description;
+            modalPrice.textContent = price;
+            modalPeriod.textContent = period;
+
+            // Apre il modal
+            planModal.show();
+
+        });
+
+    }
 
 })();

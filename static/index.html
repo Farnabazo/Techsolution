@@ -423,16 +423,16 @@
         <!-- ===================================== -->
 
         <section id="abbonamenti" class="ts-section ts-section--pricing ts-pricing-transition">
+            <div class="text-center mt-5 ts-pricing-heading" data-pricing-heading>
+                <h2>
+                    Scegli il piano TechApp più adatto a te.
+                </h2>
+                <p class="lead">
+                    Soluzioni pensate per accompagnare
+                    professionisti e attività di diverse dimensioni.
+                </p>
+            </div>
             <div class="container ts-pricing-stage ts-pricing-transition-stage">
-                <div class="text-center mb-5 ts-pricing-heading" data-pricing-heading>
-                    <h2>
-                        Scegli il piano TechApp più adatto a te.
-                    </h2>
-                    <p class="lead">
-                        Soluzioni pensate per accompagnare
-                        professionisti e attività di diverse dimensioni.
-                    </p>
-                </div>
 
                 <!-- Contenitore piani -->
                 <div class="row justify-content-center align-items-center">
@@ -545,7 +545,7 @@
                                         Gestione multiutente
                                     </li>
                                 </ul>
-                                <a href="#" class="btn btn-primary w-100">
+                                <a href="#" class="btn btn-primary w-100" data-plan-details-link>
                                     Scopri il piano
                                 </a>
                                 <a href="#" class="btn btn-outline-secondary w-100 mt-2" data-plan-cart-link>
@@ -572,6 +572,103 @@
                 </div>
             </div>
         </section>
+
+        <!-- ===================================== -->
+        <!-- MODAL DETTAGLI ABBONAMENTO            -->
+        <!-- ===================================== -->
+
+        <div class="modal fade ts-plan-modal" id="planDetailsModal"
+            tabindex="-1" aria-labelledby="planDetailsModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+                <div class="modal-content">
+                    <!-- Header -->
+                    <div class="modal-header">
+                        <div>
+                            <span class="ts-modal-eyebrow">
+                                TECHAPP · DETTAGLI ABBONAMENTO
+                            </span>
+                            <h3 class="modal-title mt-2"
+                                id="planDetailsModalLabel"
+                                data-modal-plan-name>
+                                Nome del piano
+                            </h3>
+                        </div>
+                        <button type="button" class="btn-close" 
+                        data-bs-dismiss="modal" aria-label="Chiudi"></button>
+                    </div>
+
+                    <!-- Body -->
+                    <div class="modal-body">
+                        <p class="ts-modal-description"
+                        data-modal-plan-description>
+                            Descrizione del piano.
+                        </p>
+                        <div class="ts-modal-price">
+                            <span data-modal-plan-price>€19.90</span>
+                            <small data-modal-plan-period>/ mese</small>
+                        </div>
+
+                        <hr>
+
+                        <h5 class="ts-modal-section-title">
+                            Cosa include il piano
+                        </h5>
+                        <div class="ts-modal-services">
+                            <div class="ts-modal-service">
+                                <i class="bi bi-check-circle-fill"></i>
+                                <div>
+                                    <strong>Gestione interventi</strong>
+                                    <p>Creazione, organizzazione e consultazione degli interventi tecnici.</p>
+                                </div>
+                            </div>
+                            <div class="ts-modal-service">
+                                <i class="bi bi-check-circle-fill"></i>
+                                <div>
+                                    <strong>Documentazione digitale</strong>
+                                    <p>Generazione e archiviazione di documenti e rapporti in formato PDF.</p>
+                                </div>
+                            </div>
+                            <div class="ts-modal-service">
+                                <i class="bi bi-check-circle-fill"></i>
+                                <div>
+                                    <strong>Archivio clienti e impianti</strong>
+                                    <p>Gestione centralizzata delle informazioni relative a clienti e impianti.</p>
+                                </div>
+                            </div>
+                            <div class="ts-modal-service">
+                                <i class="bi bi-check-circle-fill"></i>
+                                <div>
+                                    <strong>Assistenza tecnica</strong>
+                                    <p>Supporto dedicato per utilizzare al meglio tutte le funzionalità disponibili.</p>
+                                </div>
+                            </div>
+                            <div class="ts-modal-service">
+                                <i class="bi bi-check-circle-fill"></i>
+                                <div>
+                                    <strong>Aggiornamenti software</strong>
+                                    <p>Accesso agli aggiornamenti e ai miglioramenti della piattaforma.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="modal-footer">
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                data-bs-dismiss="modal">
+                            Chiudi
+                        </button>
+                        <button type="button"
+                                class="btn btn-primary"
+                                data-bs-dismiss="modal">
+                            Ho capito
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
 
         <!-- ===================================== -->

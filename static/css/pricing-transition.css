@@ -200,3 +200,34 @@
         transition: none;
     }
 }
+
+/* =====================================================
+   PRICING CAROUSEL - VIEWPORT E SLIDE ORIZZONTALE
+   ===================================================== */
+
+.ts-pricing-carousel-viewport {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.ts-pricing-carousel-viewport > [data-pricing-card] {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+.ts-pricing-carousel-viewport > [data-pricing-card][hidden] {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ts-pricing-carousel-viewport {
+        scroll-behavior: auto;
+    }
+}

@@ -670,3 +670,165 @@ body.ts-site {
         animation-duration: 0.01ms !important;
     }
 }
+
+/* =====================================================
+   15. MODAL DETTAGLI ABBONAMENTO
+   ===================================================== */
+
+.ts-plan-modal .modal-dialog {
+    max-width: 760px;
+}
+
+.ts-plan-modal .modal-content {
+    background-color: var(--ts-surface);
+    color: var(--ts-text);
+    border: 1px solid var(--ts-border);
+    border-radius: var(--ts-radius-lg);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+}
+
+.ts-plan-modal .modal-header {
+    padding: 2rem 2.25rem;
+    border-bottom: 1px solid var(--ts-border);
+    background-color: var(--ts-bg-alt);
+}
+
+.ts-plan-modal .btn-close {
+    filter: invert(1);
+    opacity: 0.7;
+}
+
+.ts-plan-modal .btn-close:hover {
+    opacity: 1;
+}
+
+.ts-modal-eyebrow {
+    color: var(--ts-primary);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.ts-plan-modal .modal-title {
+    color: var(--ts-text);
+    font-size: 1.7rem;
+    font-weight: 700;
+}
+
+.ts-plan-modal .modal-body {
+    padding: 2.25rem;
+}
+
+.ts-modal-description {
+    color: var(--ts-text-secondary);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+.ts-modal-price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 1.75rem;
+}
+
+.ts-modal-price span {
+    color: var(--ts-primary);
+    font-size: 2.5rem;
+    font-weight: 750;
+    letter-spacing: -0.04em;
+}
+
+.ts-modal-price small {
+    color: var(--ts-text-muted);
+    font-size: 0.95rem;
+}
+
+.ts-plan-modal hr {
+    border-color: var(--ts-border);
+    opacity: 1;
+    margin: 1.75rem 0;
+}
+
+.ts-modal-section-title {
+    color: var(--ts-text);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.ts-modal-services {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.ts-modal-service {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.ts-modal-service > i {
+    color: var(--ts-success);
+    font-size: 1.15rem;
+    margin-top: 0.15rem;
+    flex-shrink: 0;
+}
+
+.ts-modal-service strong {
+    display: block;
+    color: var(--ts-text);
+    font-size: 0.95rem;
+    margin-bottom: 0.2rem;
+}
+
+.ts-modal-service p {
+    color: var(--ts-text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.ts-plan-modal .modal-footer {
+    padding: 1.25rem 2.25rem;
+    border-top: 1px solid var(--ts-border);
+    background-color: var(--ts-bg-alt);
+}
+
+.ts-plan-modal .modal-footer .btn {
+    min-width: 110px;
+}
+
+/* Sfondo oscurato */
+.modal-backdrop.show {
+    opacity: 0.8;
+}
+
+/* Responsive */
+@media (max-width: 575.98px) {
+
+    .ts-plan-modal {
+        margin: 0.75rem;
+    }
+
+    .ts-plan-modal .modal-header,
+    .ts-plan-modal .modal-body {
+        padding: 1.5rem;
+    }
+
+    .ts-plan-modal .modal-footer {
+        padding: 1rem 1.5rem;
+    }
+
+    .ts-plan-modal .modal-title {
+        font-size: 1.4rem;
+    }
+
+    .ts-modal-price span {
+        font-size: 2rem;
+    }
+
+}
