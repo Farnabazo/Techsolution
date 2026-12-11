@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Techsolution S.r.l. | Tecnologia per la termoidraulica</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="bootstrap-5.0.2-dist/css/bootstrap.min.css">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="bootstrap-icons-1.13.2/bootstrap-icons.css">
+
+    <!-- Stili personalizzati Techsolution -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cart-style.css">
+</head>
+
+<body class="ts-site">
+
+    <!-- ========================================= -->
+    <!-- SIDEBAR / NAVIGAZIONE PRINCIPALE          -->
+    <!-- ========================================= -->
+
+    <!-- Pulsante per aprire la sidebar -->
+    <button class="btn btn-dark position-fixed top-0 start-0 m-3 ts-menu-toggle"
+    type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar"
+    aria-controls="sidebar" aria-label="Apri il menu di navigazione">
+        <i class="bi bi-list fs-4"></i>
+    </button>
+
+    <!-- Sidebar laterale -->
+    <div class="offcanvas offcanvas-start ts-sidebar" tabindex="-1"
+    id="sidebar" aria-labelledby="sidebarLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="sidebarLabel">
+                Techsolution S.r.l.
+            </h5>
+            <button type="button" class="btn-close text-reset" 
+            data-bs-dismiss="offcanvas" aria-label="Chiudi menu"></button>
+        </div>
+
+        <div class="offcanvas-body d-flex flex-column">
+            <nav class="nav flex-column">
+                <a class="nav-link" href="index.html#home" data-bs-dismiss="offcanvas">
+                    <i class="bi bi-house me-2"></i> Home
+                </a>
+                <a class="nav-link" href="index.html#abbonamenti" data-pricing-complete-link data-bs-dismiss="offcanvas">
+                    <i class="bi bi-box-seam me-2"></i> Abbonamenti
+                </a>
+                <a class="nav-link" href="index.html#contatti" data-bs-dismiss="offcanvas">
+                    <i class="bi bi-envelope me-2"></i> Contatti
+                </a>
+
+                <hr>
+
+                <a class="nav-link d-flex align-items-center justify-content-between"
+                href="./carrello.html"
+                data-bs-dismiss="offcanvas">
+                    <span>
+                        <i class="bi bi-cart me-2"></i> Carrello
+                    </span>
+                    <span id="tsCartBadge" class="badge rounded-pill bg-primary" hidden>0</span>
+                </a>
+                <a class="nav-link" href="#prodotti" data-bs-dismiss="offcanvas">
+                    <i class="bi bi-grid me-2"></i> I miei prodotti
+                </a>
+            </nav>
+            <div class="mt-auto pt-4 border-top">
+                <a href="login.html" class="nav-link">
+                    <i class="bi bi-person me-2"></i> Accedi
+                </a>
+                <a href="registrazione.html" class="nav-link">
+                    <i class="bi bi-person-plus me-2"></i> Registrati
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ========================================= -->
+    <!-- CONTENUTO PRINCIPALE                      -->
+    <!-- ========================================= -->
+
+    <main class="ts-cart-page">
+        <section class="ts-cart-container">
+            <!-- HEADER -->
+            <div class="ts-cart-header">
+                <div class="ts-cart-eyebrow">
+                    IL TUO ORDINE
+                </div>
+
+                <h1>Il tuo carrello</h1>
+
+                <p>
+                    Gestisci i tuoi abbonamenti e il numero di
+                    sottoscrizioni prima di procedere.
+                </p>
+            </div>
+
+            <!-- CART TABLE -->
+            <div class="ts-cart-card">
+
+                <div class="ts-cart-card-header">
+                    <div>
+                        <h2>Riepilogo abbonamenti</h2>
+                        <span>Gestisci le sottoscrizioni aziendali</span>
+                    </div>
+
+                    <div class="ts-cart-count" id="tsCartCount">
+                        0 elementi
+                    </div>
+                </div>
+
+
+                <div class="ts-cart-table-wrapper">
+
+                    <table class="ts-cart-table" id="tsCartTable">
+
+                        <thead>
+                            <tr>
+                                <th>Abbonamento</th>
+                                <th class="text-center">Costo totale</th>
+                                <th class="text-center">Sottoscrizioni</th>
+                                <th class="text-end">Azioni</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tsCartItems">
+
+                            <!--
+                            Le righe degli abbonamenti
+                            verranno inserite dinamicamente.
+                            -->
+
+                        </tbody>
+
+                    </table>
+
+
+                    <!-- EMPTY STATE -->
+                    <div class="ts-cart-empty" id="tsCartEmpty">
+
+                        <div class="ts-cart-empty-icon">
+                            <i class="bi bi-bag"></i>
+                        </div>
+
+                        <h3>Il carrello è vuoto</h3>
+
+                        <p>
+                            Non hai ancora aggiunto nessun abbonamento.
+                            Esplora i nostri piani e scegli quello
+                            più adatto alla tua azienda.
+                        </p>
+
+                        <a href="index.html#abbonamenti" class="ts-cart-explore" data-pricing-complete-link>
+                            Scopri gli abbonamenti 
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CART FOOTER -->
+                <div class="ts-cart-footer" id="tsCartFooter">
+
+                    <div class="ts-cart-footer-info">
+                        <span>Numero totale di sottoscrizioni</span>
+                        <strong id="tsCartTotal">0</strong>
+                    </div>
+
+                    <div class="ts-cart-footer-info">
+                        <span>Costo totale</span>
+                        <strong id="tsCartGrandTotal">€ 0,00</strong>
+                    </div>
+
+                    <button type="button"
+                            class="ts-cart-proceed"
+                            disabled>
+                        Procedi
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+    </main>
+
+    <script src="bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/pricing-transition.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+</html>

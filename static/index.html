@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="it">
 
@@ -45,20 +44,25 @@
 
         <div class="offcanvas-body d-flex flex-column">
             <nav class="nav flex-column">
-                <a class="nav-link" href="#home" data-bs-dismiss="offcanvas">
+                <a class="nav-link" href="index.html#home" data-bs-dismiss="offcanvas">
                     <i class="bi bi-house me-2"></i> Home
                 </a>
-                <a class="nav-link" href="#abbonamenti" data-pricing-complete-link data-bs-dismiss="offcanvas">
+                <a class="nav-link" href="index.html#abbonamenti" data-pricing-complete-link data-bs-dismiss="offcanvas">
                     <i class="bi bi-box-seam me-2"></i> Abbonamenti
                 </a>
-                <a class="nav-link" href="#contatti" data-bs-dismiss="offcanvas">
+                <a class="nav-link" href="index.html#contatti" data-bs-dismiss="offcanvas">
                     <i class="bi bi-envelope me-2"></i> Contatti
                 </a>
 
                 <hr>
 
-                <a class="nav-link" href="./carrello.html" data-bs-dismiss="offcanvas">
-                    <i class="bi bi-cart me-2"></i> Carrello
+                <a class="nav-link d-flex align-items-center justify-content-between"
+                href="./carrello.html"
+                data-bs-dismiss="offcanvas">
+                    <span>
+                        <i class="bi bi-cart me-2"></i> Carrello
+                    </span>
+                    <span id="tsCartBadge" class="badge rounded-pill bg-primary" hidden>0</span>
                 </a>
                 <a class="nav-link" href="#prodotti" data-bs-dismiss="offcanvas">
                     <i class="bi bi-grid me-2"></i> I miei prodotti
@@ -411,7 +415,7 @@
                         Scopri quale soluzione TechApp è più adatta
                         alle tue esigenze professionali.
                     </p>
-                    <a href="#abbonamenti data-pricing-complete-link" class="btn btn-primary btn-lg">
+                    <a href="#abbonamenti" data-pricing-complete-link class="btn btn-primary btn-lg">
                         Esplora gli abbonamenti
                     </a>
                 </div>
@@ -425,7 +429,9 @@
         <section id="abbonamenti" class="ts-section ts-section--pricing ts-pricing-transition">
             <div class="text-center mt-5 ts-pricing-heading" data-pricing-heading>
                 <h2>
-                    Scegli il piano TechApp più adatto a te.
+                    <a href="#abbonamenti" data-pricing-complete-link class="link-secondary">
+                        Scegli il piano TechApp più adatto a te.
+                    </a>
                 </h2>
                 <p class="lead">
                     Soluzioni pensate per accompagnare
@@ -474,10 +480,12 @@
                                         Archivio interventi
                                     </li>
                                 </ul>
-                                <a href="#" class="btn btn-primary w-100" data-plan-details-link>
+                                <a class="btn btn-primary w-100" data-plan-details-link>
                                     Scopri il piano
                                 </a>
-                                <a href="#" class="btn btn-outline-secondary w-100 mt-2" data-plan-cart-link>
+                                <a class="btn btn-outline-secondary w-100 mt-2 btn-add-cart" 
+                                data-plan-cart-link data-plan-name="TechApp Basic" 
+                                data-plan-description="Soluzione essenziale per la gestione degli impianti.">
                                     Aggiungi al carrello
                                 </a>
                             </div>
@@ -512,7 +520,9 @@
                                 <a href="#" class="btn btn-primary w-100" data-plan-details-link>
                                     Scopri il piano
                                 </a>
-                                <a href="#" class="btn btn-outline-secondary w-100 mt-2" data-plan-cart-link>
+                                <a class="btn btn-outline-secondary w-100 mt-2 btn-add-cart" 
+                                data-plan-cart-link data-plan-name="TechApp Premium" 
+                                data-plan-description="Per chi ha bisogno di supporto completo anche offline.">
                                     Aggiungi al carrello
                                 </a>
                             </div>
@@ -548,7 +558,9 @@
                                 <a href="#" class="btn btn-primary w-100" data-plan-details-link>
                                     Scopri il piano
                                 </a>
-                                <a href="#" class="btn btn-outline-secondary w-100 mt-2" data-plan-cart-link>
+                                <a class="btn btn-outline-secondary w-100 mt-2 btn-add-cart" 
+                                data-plan-cart-link data-plan-name="TechApp Complete" 
+                                data-plan-description="Soluzione completa per le grandi aziende.">
                                     Aggiungi al carrello
                                 </a>
                             </div>
@@ -812,9 +824,180 @@
     </main>
 
 
-    <!-- Bootstrap JavaScript -->
+    <!-- =====================================================
+        TECHSOLUTION - ADD TO CART MODAL
+        ===================================================== -->
+
+    <div class="modal fade ts-add-cart-modal"
+        id="addToCartModal"
+        tabindex="-1"
+        aria-labelledby="addToCartModalLabel"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <!-- HEADER -->
+                <div class="modal-header">
+
+                    <div>
+                        <span class="ts-modal-eyebrow">
+                            IL TUO ABBONAMENTO
+                        </span>
+
+                        <h5 class="modal-title"
+                            id="addToCartModalLabel">
+                            Aggiungi al carrello
+                        </h5>
+                    </div>
+
+                    <button type="button"
+                            class="btn-close btn-close-white"
+                            data-bs-dismiss="modal"
+                            aria-label="Chiudi">
+                    </button>
+
+                </div>
+
+
+                <!-- BODY -->
+                <div class="modal-body">
+
+                    <div class="ts-modal-plan">
+
+                        <h3 id="tsSelectedPlanName">
+                            Nome abbonamento
+                        </h3>
+
+                        <p id="tsSelectedPlanDescription">
+                            Descrizione abbonamento.
+                        </p>
+
+                    </div>
+
+
+                    <div class="ts-modal-divider"></div>
+
+
+                    <!-- QUANTITY -->
+                    <div class="ts-modal-quantity-section">
+
+                        <label for="tsSubscriptionQuantity">
+                            Numero di sottoscrizioni
+                        </label>
+
+                        <p>
+                            Seleziona il numero di dipendenti
+                            per cui attivare l'abbonamento.
+                        </p>
+
+                        <div class="ts-modal-quantity">
+
+                            <input
+                                type="text"
+                                id="tsSubscriptionQuantity"
+                                value="1"
+                                inputmode="numeric"
+                                autocomplete="off"
+                                maxlength="3"
+                                aria-label="Numero di sottoscrizioni"
+                            >
+
+                            <div class="ts-modal-quantity-buttons">
+
+                                <button type="button"
+                                        id="tsQuantityIncrease"
+                                        aria-label="Aumenta sottoscrizioni">
+                                    <i class="bi bi-chevron-up"></i>
+                                </button>
+
+                                <button type="button"
+                                        id="tsQuantityDecrease"
+                                        aria-label="Diminuisci sottoscrizioni">
+                                    <i class="bi bi-chevron-down"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <span class="ts-modal-quantity-hint">
+                            Da 1 a 999 sottoscrizioni
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FOOTER -->
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal">
+                        Chiudi
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-primary"
+                            id="tsAddToCartConfirm">
+                        Conferma
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    
+    <!-- CART SUCCESS TOAST -->
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-4">
+
+        <div id="tsCartToast"
+            class="toast ts-cart-toast"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true">
+
+            <div class="toast-body">
+
+                <div class="ts-toast-icon">
+                    <i class="bi bi-check-lg"></i>
+                </div>
+
+                <div class="ts-toast-content">
+
+                    <strong>Abbonamento aggiunto!</strong>
+
+                    <span>
+                        L'abbonamento è stato aggiunto
+                        al tuo carrello.
+                    </span>
+
+                </div>
+
+                <button type="button"
+                        class="btn-close btn-close-white ms-auto"
+                        data-bs-dismiss="toast"
+                        aria-label="Chiudi">
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
     <script src="bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/pricing-transition.js"></script>
+    <script src="js/script.js"></script>
 
 </body>
 </html>

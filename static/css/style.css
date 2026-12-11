@@ -832,3 +832,444 @@ body.ts-site {
     }
 
 }
+
+
+/* =====================================================
+   TECHSOLUTION - ADD TO CART MODAL
+   ===================================================== */
+
+.ts-add-cart-modal .modal-content {
+    background: #10151f;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 25px 80px rgba(0,0,0,.4);
+}
+
+
+/* HEADER */
+
+.ts-add-cart-modal .modal-header {
+    padding: 27px 30px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.ts-modal-eyebrow {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--ts-accent, #65a8ff);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.ts-add-cart-modal .modal-title {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -.4px;
+}
+
+.ts-add-cart-modal .btn-close {
+    opacity: .65;
+}
+
+.ts-add-cart-modal .btn-close:hover {
+    opacity: 1;
+}
+
+
+/* BODY */
+
+.ts-add-cart-modal .modal-body {
+    padding: 30px;
+}
+
+.ts-modal-plan h3 {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.ts-modal-plan p {
+    color: rgba(255,255,255,.58);
+    font-size: 14px;
+    line-height: 1.75;
+    margin: 0;
+}
+
+
+/* DIVIDER */
+
+.ts-modal-divider {
+    height: 1px;
+    background: rgba(255,255,255,.08);
+    margin: 27px 0;
+}
+
+
+/* QUANTITY */
+
+.ts-modal-quantity-section > label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.ts-modal-quantity-section > p {
+    color: rgba(255,255,255,.45);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 17px;
+}
+
+.ts-modal-quantity {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 145px;
+    height: 48px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 9px;
+    background: rgba(255,255,255,.035);
+    overflow: hidden;
+}
+
+.ts-modal-quantity:focus-within {
+    border-color: var(--ts-accent, #65a8ff);
+}
+
+.ts-modal-quantity input {
+    width: 90px;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #fff;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+}
+
+.ts-modal-quantity-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 38px;
+    border-left: 1px solid rgba(255,255,255,.10);
+}
+
+.ts-modal-quantity-buttons button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,.55);
+    font-size: 10px;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.ts-modal-quantity-buttons button:hover {
+    background: rgba(255,255,255,.08);
+    color: var(--ts-accent, #65a8ff);
+}
+
+.ts-modal-quantity-hint {
+    display: block;
+    margin-top: 9px;
+    color: rgba(255,255,255,.35);
+    font-size: 11px;
+}
+
+
+/* FOOTER */
+
+.ts-add-cart-modal .modal-footer {
+    display: flex;
+    gap: 10px;
+    padding: 20px 30px;
+    border-top: 1px solid rgba(255,255,255,.08);
+}
+
+.ts-modal-confirm,
+.ts-modal-close {
+    flex: 1;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all .2s ease;
+}
+
+.ts-modal-confirm {
+    border: 1px solid rgba(255,255,255,.15);
+    background: rgba(255,255,255,.05);
+    color: rgba(255,255,255,.8);
+}
+
+.ts-modal-confirm:hover {
+    background: rgba(255,255,255,.10);
+    color: #fff;
+}
+
+.ts-modal-close {
+    border: 1px solid transparent;
+    background: var(--ts-accent, #65a8ff);
+    color: #fff;
+}
+
+.ts-modal-close:hover {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+}
+
+
+/* =====================================================
+   SUCCESS TOAST
+   ===================================================== */
+
+.ts-cart-toast {
+    background: #151d29;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 12px;
+    box-shadow: 0 15px 45px rgba(0,0,0,.35);
+    min-width: 310px;
+}
+
+.ts-cart-toast .toast-body {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px;
+}
+
+.ts-toast-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(70,200,140,.12);
+    color: #54d49a;
+    font-size: 17px;
+}
+
+.ts-toast-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ts-toast-content strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ts-toast-content span {
+    color: rgba(255,255,255,.5);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 575.98px) {
+
+    .ts-add-cart-modal .modal-dialog {
+        margin: 16px;
+    }
+
+    .ts-add-cart-modal .modal-header,
+    .ts-add-cart-modal .modal-body {
+        padding: 23px 20px;
+    }
+
+    .ts-add-cart-modal .modal-footer {
+        padding: 17px 20px;
+    }
+
+    .ts-add-cart-modal .modal-title {
+        font-size: 19px;
+    }
+
+    .ts-cart-toast {
+        min-width: 0;
+        width: 100%;
+    }
+
+}
+/* =====================================================
+   ADD TO CART MODAL - COERENZA CON PLAN DETAILS MODAL
+   ===================================================== */
+
+/* Dimensioni */
+.ts-add-cart-modal .modal-dialog {
+    max-width: 760px;
+}
+
+/* Contenitore */
+.ts-add-cart-modal .modal-content {
+    background-color: var(--ts-surface);
+    color: var(--ts-text);
+    border: 1px solid var(--ts-border);
+    border-radius: var(--ts-radius-lg);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+}
+
+/* Header */
+.ts-add-cart-modal .modal-header {
+    padding: 2rem 2.25rem;
+    border-bottom: 1px solid var(--ts-border);
+    background-color: var(--ts-bg-alt);
+}
+
+/* Etichetta superiore */
+.ts-add-cart-modal .ts-modal-eyebrow {
+    display: block;
+    margin-bottom: 0;
+    color: var(--ts-primary);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+/* Titolo */
+.ts-add-cart-modal .modal-title {
+    color: var(--ts-text);
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+/* Pulsante chiusura */
+.ts-add-cart-modal .btn-close {
+    filter: invert(1);
+    opacity: 0.7;
+}
+
+.ts-add-cart-modal .btn-close:hover {
+    opacity: 1;
+}
+
+/* Body */
+.ts-add-cart-modal .modal-body {
+    padding: 2.25rem;
+}
+
+/* Nome piano */
+.ts-add-cart-modal .ts-modal-plan h3 {
+    color: var(--ts-text);
+    font-size: 1.65rem;
+    font-weight: 650;
+    margin-bottom: 1rem;
+}
+
+/* Descrizione piano */
+.ts-add-cart-modal .ts-modal-plan p {
+    color: var(--ts-text-secondary);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+/* Separatore */
+.ts-add-cart-modal .ts-modal-divider {
+    height: 1px;
+    background-color: var(--ts-border);
+    margin: 1.75rem 0;
+}
+
+/* Sezione quantità */
+.ts-add-cart-modal .ts-modal-quantity-section > label {
+    color: var(--ts-text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.ts-add-cart-modal .ts-modal-quantity-section > p {
+    color: var(--ts-text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+/* Controllo quantità */
+.ts-add-cart-modal .ts-modal-quantity {
+    background-color: var(--ts-bg-alt);
+    border: 1px solid var(--ts-border-light);
+    border-radius: 9px;
+}
+
+.ts-add-cart-modal .ts-modal-quantity:focus-within {
+    border-color: var(--ts-primary);
+}
+
+.ts-add-cart-modal .ts-modal-quantity input {
+    color: var(--ts-text);
+}
+
+.ts-add-cart-modal .ts-modal-quantity-buttons {
+    border-left: 1px solid var(--ts-border);
+}
+
+.ts-add-cart-modal .ts-modal-quantity-buttons button {
+    color: var(--ts-text-secondary);
+}
+
+.ts-add-cart-modal .ts-modal-quantity-buttons button:hover {
+    background-color: var(--ts-surface-light);
+    color: var(--ts-primary);
+}
+
+.ts-add-cart-modal .ts-modal-quantity-hint {
+    color: var(--ts-text-muted);
+}
+
+/* Footer */
+.ts-add-cart-modal .modal-footer {
+    display: flex;
+    gap: 0.75rem;
+    padding: 1.25rem 2.25rem;
+    border-top: 1px solid var(--ts-border);
+    background-color: var(--ts-bg-alt);
+}
+
+.ts-add-cart-modal .modal-footer .btn {
+    min-width: 110px;
+}
+
+/* Responsive */
+@media (max-width: 575.98px) {
+
+    .ts-add-cart-modal {
+        margin: 0.75rem;
+    }
+
+    .ts-add-cart-modal .modal-header,
+    .ts-add-cart-modal .modal-body {
+        padding: 1.5rem;
+    }
+
+    .ts-add-cart-modal .modal-footer {
+        padding: 1rem 1.5rem;
+    }
+
+    .ts-add-cart-modal .modal-title {
+        font-size: 1.4rem;
+    }
+}

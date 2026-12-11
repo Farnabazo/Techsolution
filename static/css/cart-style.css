@@ -1,0 +1,339 @@
+
+/* =====================================================
+   TECHSOLUTION - CART PAGE
+   ===================================================== */
+
+.ts-cart-page {
+    min-height: 100vh;
+    padding: 100px 24px 100px;
+    background: var(--ts-bg, #080b12);
+    color: #fff;
+}
+
+.ts-cart-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+
+/* HEADER */
+
+.ts-cart-header {
+    margin-bottom: 48px;
+}
+
+.ts-cart-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--ts-accent, #65a8ff);
+    margin-bottom: 16px;
+}
+
+.ts-cart-header h1 {
+    font-size: clamp(36px, 5vw, 54px);
+    font-weight: 700;
+    letter-spacing: -1.8px;
+    margin: 0 0 14px;
+}
+
+.ts-cart-header p {
+    max-width: 550px;
+    color: rgba(255,255,255,.55);
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* CART CARD */
+
+.ts-cart-card {
+    background: rgba(255,255,255,.025);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,.18);
+}
+
+
+/* CARD HEADER */
+
+.ts-cart-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 32px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.ts-cart-card-header h2 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0 0 6px;
+}
+
+.ts-cart-card-header span {
+    font-size: 13px;
+    color: rgba(255,255,255,.45);
+}
+
+.ts-cart-count {
+    padding: 7px 13px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.06);
+    color: rgba(255,255,255,.7);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* TABLE */
+
+.ts-cart-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.ts-cart-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ts-cart-table thead th {
+    padding: 18px 32px;
+    background: rgba(255,255,255,.025);
+    color: rgba(255,255,255,.4);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.ts-cart-table tbody td {
+    padding: 22px 32px;
+    border-top: 1px solid rgba(255,255,255,.07);
+    font-size: 14px;
+}
+
+
+/* SUBSCRIPTION CONTROLS */
+
+.ts-cart-quantity {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 6px 10px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 9px;
+}
+
+.ts-cart-quantity button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,.7);
+    cursor: pointer;
+    transition: color .2s ease;
+}
+
+.ts-cart-quantity button:hover {
+    color: var(--ts-accent, #65a8ff);
+}
+
+.ts-cart-quantity span {
+    min-width: 18px;
+    text-align: center;
+    font-weight: 600;
+}
+
+
+/* DELETE BUTTON */
+
+.ts-cart-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255,90,90,.18);
+    border-radius: 9px;
+    background: rgba(255,90,90,.06);
+    color: #ff7777;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.ts-cart-delete:hover {
+    background: rgba(255,90,90,.14);
+    border-color: rgba(255,90,90,.35);
+}
+
+
+/* EMPTY STATE */
+
+.ts-cart-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 65px 24px 70px;
+}
+
+.ts-cart-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 66px;
+    height: 66px;
+    margin-bottom: 24px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.08);
+    color: rgba(255,255,255,.55);
+    font-size: 25px;
+}
+
+.ts-cart-empty h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.ts-cart-empty p {
+    max-width: 420px;
+    color: rgba(255,255,255,.45);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.ts-cart-explore {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ts-accent, #65a8ff);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: gap .2s ease;
+}
+
+.ts-cart-explore:hover {
+    gap: 15px;
+    color: #fff;
+}
+
+
+/* FOOTER */
+
+.ts-cart-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 25px 32px;
+    border-top: 1px solid rgba(255,255,255,.08);
+    background: rgba(255,255,255,.015);
+}
+
+.ts-cart-footer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ts-cart-footer-info span {
+    font-size: 12px;
+    color: rgba(255,255,255,.45);
+}
+
+.ts-cart-footer-info strong {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+
+/* PROCEED BUTTON */
+
+.ts-cart-proceed {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    min-width: 170px;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 9px;
+    background: var(--ts-accent, #65a8ff);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all .2s ease;
+}
+
+.ts-cart-proceed:not(:disabled) {
+    cursor: pointer;
+}
+
+.ts-cart-proceed:not(:disabled):hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.ts-cart-proceed:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 767.98px) {
+
+    .ts-cart-page {
+        padding: 115px 16px 65px;
+    }
+
+    .ts-cart-header {
+        margin-bottom: 30px;
+    }
+
+    .ts-cart-card-header {
+        padding: 22px 20px;
+    }
+
+    .ts-cart-card-header h2 {
+        font-size: 15px;
+    }
+
+    .ts-cart-card-header span {
+        font-size: 11px;
+    }
+
+    .ts-cart-table thead th,
+    .ts-cart-table tbody td {
+        padding: 16px 18px;
+    }
+
+    .ts-cart-empty {
+        padding: 50px 20px;
+    }
+
+    .ts-cart-footer {
+        padding: 22px 20px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ts-cart-proceed {
+        width: 100%;
+    }
+}
