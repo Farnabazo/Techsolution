@@ -7,6 +7,34 @@
 
     const CART_STORAGE_KEY = 'techsolution_cart';
 
+    const PRODUCTS_STORAGE_KEY = 'techsolution_products';
+
+    const productsBadge = document.getElementById('tsProductsBadge');
+
+    function getPurchasedProducts() {
+        try {
+            return JSON.parse(
+                sessionStorage.getItem(PRODUCTS_STORAGE_KEY)
+            ) || {};
+        } catch (error) {
+            return {};
+        }
+    }
+
+    function updateProductsBadge() {
+        if (!productsBadge) return;
+
+        const products = getPurchasedProducts();
+
+        const total = Object.values(products).reduce(
+            (sum, item) => sum + Number(item.quantity || 0),
+            0
+        );
+
+        productsBadge.textContent = total;
+        productsBadge.hidden = total === 0;
+    }
+
     const cartBadge = document.getElementById('tsCartBadge');
 
     function getCart() {
@@ -266,6 +294,7 @@
 
     // Inizializzazione
     updateCartBadge();
+    updateProductsBadge();
     renderCart();
 
         /* =================================================
@@ -516,4 +545,362 @@
         );
 
     }
+
+    /* =================================================
+    PAYMENT SYSTEM
+    ================================================= */
+
+    const paymentModalElement = document.getElementById('tsPaymentModal');
+
+    if (paymentModalElement && typeof bootstrap !== 'undefined') {
+
+        const paymentModal = bootstrap.Modal.getOrCreateInstance(
+            paymentModalElement
+        );
+
+        const checkoutButton = document.getElementById('tsCheckoutButton');
+
+        const paymentForm = document.getElementById('tsPaymentForm');
+
+        const confirmPaymentButton = document.getElementById('tsConfirmPayment');
+
+        const paymentTotal = document.getElementById('tsPaymentTotal');
+
+        const paymentError = document.getElementById('tsPaymentError');
+
+        const paymentSuccess = document.getElementById('tsPaymentSuccess');
+
+        const cardHolder = document.getElementById('tsCardHolder');
+
+        const cardNumber = document.getElementById('tsCardNumber');
+
+        const cardExpiry = document.getElementById('tsCardExpiry');
+
+        const cardCvv = document.getElementById('tsCardCvv');
+
+
+        /* ---------------------------------------------
+        LUHN CHECK
+        --------------------------------------------- */
+
+        function luhnCheck(number) {
+
+            const digits = number.replace(/\D/g, '');
+
+            if (digits.length < 13 || digits.length > 19) {
+                return false;
+            }
+
+            let sum = 0;
+            let doubleDigit = false;
+
+            for (let i = digits.length - 1; i >= 0; i--) {
+
+                let digit = Number(digits[i]);
+
+                if (doubleDigit) {
+                    digit *= 2;
+
+                    if (digit > 9) {
+                        digit -= 9;
+                    }
+                }
+
+                sum += digit;
+                doubleDigit = !doubleDigit;
+            }
+
+            return sum % 10 === 0;
+        }
+
+
+        /* ---------------------------------------------
+        CARD NUMBER FORMATTING
+        --------------------------------------------- */
+
+        cardNumber.addEventListener('input', () => {
+
+            let digits = cardNumber.value.replace(/\D/g, '').slice(0, 19);
+
+            cardNumber.value = digits.replace(/(.{4})/g, '$1 ').trim();
+
+        });
+
+
+        /* ---------------------------------------------
+        EXPIRY FORMATTING
+        --------------------------------------------- */
+
+        cardExpiry.addEventListener('input', () => {
+
+            let digits = cardExpiry.value.replace(/\D/g, '').slice(0, 4);
+
+            if (digits.length > 2) {
+                digits = digits.slice(0, 2) + '/' + digits.slice(2);
+            }
+
+            cardExpiry.value = digits;
+
+        });
+
+
+        /* ---------------------------------------------
+        CVV FORMATTING
+        --------------------------------------------- */
+
+        cardCvv.addEventListener('input', () => {
+
+            cardCvv.value = cardCvv.value.replace(/\D/g, '').slice(0, 4);
+
+        });
+
+
+        /* ---------------------------------------------
+        EXPIRY VALIDATION
+        --------------------------------------------- */
+
+        function validateExpiry(value) {
+
+            if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(value)) {
+                return false;
+            }
+
+            const [month, year] = value.split('/').map(Number);
+
+            const now = new Date();
+
+            const currentMonth = now.getMonth() + 1;
+            const currentYear = now.getFullYear() % 100;
+
+            if (year < currentYear) return false;
+
+            if (year === currentYear && month < currentMonth) {
+                return false;
+            }
+
+            return true;
+        }
+
+
+        /* ---------------------------------------------
+        OPEN PAYMENT MODAL
+        --------------------------------------------- */
+
+        if (checkoutButton) {
+
+            checkoutButton.addEventListener('click', () => {
+
+                const cart = getCart();
+
+                if (Object.keys(cart).length === 0) return;
+
+                const totalCents = Object.values(cart).reduce(
+                    (sum, item) => {
+                        return sum +
+                            Number(item.quantity || 0) *
+                            Number(item.unitPriceCents || 0);
+                    },
+                    0
+                );
+
+                paymentTotal.textContent = formatPrice(totalCents);
+
+                paymentForm.reset();
+
+                paymentForm.querySelectorAll('.is-invalid').forEach(element => {
+                    element.classList.remove('is-invalid');
+                });
+
+                paymentError.hidden = true;
+                paymentSuccess.hidden = true;
+
+                confirmPaymentButton.disabled = false;
+
+                paymentModal.show();
+
+            });
+
+        }
+
+
+        /* ---------------------------------------------
+        PAYMENT CONFIRMATION
+        --------------------------------------------- */
+
+        confirmPaymentButton.addEventListener('click', () => {
+
+            paymentError.hidden = true;
+
+            const holderValid = cardHolder.value.trim().length >= 3;
+
+            const numberValid = luhnCheck(cardNumber.value);
+
+            const expiryValid = validateExpiry(cardExpiry.value);
+
+            const cvvValid = /^\d{3,4}$/.test(cardCvv.value);
+
+            cardHolder.classList.toggle('is-invalid', !holderValid);
+
+            cardNumber.classList.toggle('is-invalid', !numberValid);
+
+            cardExpiry.classList.toggle('is-invalid', !expiryValid);
+
+            cardCvv.classList.toggle('is-invalid', !cvvValid);
+
+
+            if (!holderValid || !numberValid || !expiryValid || !cvvValid) {
+
+                paymentError.textContent =
+                    'Controlla i dati inseriti. Alcuni campi non sono validi.';
+
+                paymentError.hidden = false;
+
+                return;
+            }
+
+
+            /* -----------------------------------------
+            TRANSFER CART TO PURCHASED PRODUCTS
+            ----------------------------------------- */
+
+            const cart = getCart();
+
+            if (Object.keys(cart).length === 0) {
+                paymentError.textContent = 'Il carrello è vuoto.';
+                paymentError.hidden = false;
+                return;
+            }
+
+            const products = getPurchasedProducts();
+
+            Object.entries(cart).forEach(([key, item]) => {
+
+                if (products[key]) {
+
+                    products[key].quantity += Number(item.quantity || 0);
+
+                } else {
+
+                    products[key] = {
+                        name: item.name,
+                        quantity: Number(item.quantity || 0),
+                        unitPriceCents: Number(item.unitPriceCents || 0)
+                    };
+
+                }
+
+            });
+
+
+            // Salva gli acquisti
+            sessionStorage.setItem(
+                PRODUCTS_STORAGE_KEY,
+                JSON.stringify(products)
+            );
+
+
+            // Svuota il carrello
+            sessionStorage.setItem(
+                CART_STORAGE_KEY,
+                JSON.stringify({})
+            );
+
+
+            // Aggiorna entrambi i badge
+            updateCartBadge();
+            updateProductsBadge();
+
+
+            // Aggiorna la pagina carrello
+            renderCart();
+
+
+            // Non conservare mai i dati della carta
+            paymentForm.reset();
+
+
+            // Messaggio di conferma
+            paymentSuccess.hidden = false;
+
+            confirmPaymentButton.disabled = true;
+
+            confirmPaymentButton.textContent = 'Pagamento completato';
+
+
+            setTimeout(() => {
+
+                paymentModal.hide();
+
+                window.location.href = 'prodotti.html';
+
+            }, 1300);
+
+        });
+
+    }
+
+    /* =================================================
+    PURCHASED PRODUCTS PAGE
+    ================================================= */
+
+    const purchasedProductsContainer =
+        document.getElementById('tsPurchasedProducts');
+
+    if (purchasedProductsContainer) {
+
+        const products = getPurchasedProducts();
+
+        const productsEmpty = document.getElementById('tsProductsEmpty');
+
+        const productsCount = document.getElementById('tsProductsCount');
+
+        const entries = Object.entries(products);
+
+        const totalQuantity = entries.reduce(
+            (sum, [, item]) => sum + Number(item.quantity || 0),
+            0
+        );
+
+        productsCount.textContent =
+            `${entries.length} ${entries.length === 1 ? 'elemento' : 'elementi'}`;
+
+        productsEmpty.hidden = entries.length !== 0;
+
+        purchasedProductsContainer.replaceChildren();
+
+        entries.forEach(([key, item]) => {
+
+            const card = document.createElement('div');
+
+            card.className = 'ts-purchased-product';
+
+            const info = document.createElement('div');
+
+            info.className = 'ts-purchased-product-info';
+
+            const name = document.createElement('h5');
+
+            name.textContent = item.name;
+
+            const quantity = document.createElement('span');
+
+            quantity.textContent =
+                `Sottoscrizioni acquistate: ${item.quantity}`;
+
+            info.append(name, quantity);
+
+            const status = document.createElement('span');
+
+            status.className = 'ts-purchased-status';
+
+            status.textContent = 'Acquistato';
+
+            card.append(info, status);
+
+            purchasedProductsContainer.appendChild(card);
+
+        });
+
+    }
+
 })();

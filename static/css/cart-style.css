@@ -337,3 +337,391 @@
         width: 100%;
     }
 }
+
+
+/* =================================================
+   PAYMENT MODAL
+   ================================================= */
+
+.ts-payment-modal .modal-content {
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+.ts-payment-modal .modal-header {
+    padding: 28px 32px 20px;
+    border-bottom: 1px solid #e9edf2;
+}
+
+.ts-payment-modal .modal-title {
+    color: #172b4d;
+    font-weight: 700;
+}
+
+.ts-payment-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #6c83a5;
+}
+
+.ts-payment-modal .modal-body {
+    padding: 28px 32px;
+}
+
+.ts-payment-description {
+    color: #718096;
+    margin-bottom: 24px;
+}
+
+.ts-payment-summary {
+    background: #f3f6fa;
+    border: 1px solid #e4eaf2;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 28px;
+}
+
+.ts-payment-summary > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.ts-payment-summary span {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.ts-payment-summary strong {
+    color: #172b4d;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.ts-payment-section-title {
+    color: #172b4d;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.ts-payment-modal .form-label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ts-payment-modal .form-control {
+    min-height: 46px;
+    border: 1px solid #dce3ec;
+    border-radius: 9px;
+    padding: 10px 13px;
+    color: #172b4d;
+}
+
+.ts-payment-modal .form-control:focus {
+    border-color: #587da9;
+    box-shadow: 0 0 0 3px rgba(88, 125, 169, 0.13);
+}
+
+.ts-payment-notice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    background: #f3f6fa;
+    border-radius: 9px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.ts-payment-notice i {
+    color: #587da9;
+    font-size: 18px;
+}
+
+.ts-payment-modal .modal-footer {
+    padding: 20px 32px;
+    border-top: 1px solid #e9edf2;
+}
+
+.ts-payment-confirm {
+    background: #172b4d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 22px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.ts-payment-confirm:hover {
+    background: #294b75;
+    color: white;
+}
+
+.ts-payment-confirm:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 576px) {
+    .ts-payment-modal .modal-header,
+    .ts-payment-modal .modal-body,
+    .ts-payment-modal .modal-footer {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
+
+
+/* =================================================
+   PURCHASED PRODUCTS
+   ================================================= */
+
+.ts-products-list {
+    padding: 8px 28px 28px;
+}
+
+.ts-purchased-product {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 20px;
+    border: 1px solid #e5eaf0;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fff;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.ts-purchased-product:hover {
+    border-color: #b8c9dd;
+    box-shadow: 0 5px 18px rgba(23, 43, 77, 0.06);
+}
+
+.ts-purchased-product-info h5 {
+    color: #172b4d;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.ts-purchased-product-info span {
+    color: #718096;
+    font-size: 13px;
+}
+
+.ts-purchased-status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #e8f4ec;
+    color: #287344;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+
+    .ts-products-list {
+        padding: 8px 15px 20px;
+    }
+
+    .ts-purchased-product {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+}
+
+
+/* =====================================================
+   TECHSOLUTION - DARK THEME PAYMENT & PRODUCTS
+   ===================================================== */
+
+/* PAYMENT MODAL */
+
+.ts-payment-modal .modal-content {
+    background: var(--ts-surface);
+    color: var(--ts-text);
+    border: 1px solid var(--ts-border);
+    border-radius: var(--ts-radius-lg);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, .45);
+}
+
+.ts-payment-modal .modal-header,
+.ts-payment-modal .modal-footer {
+    background: var(--ts-bg-alt);
+    border-color: var(--ts-border);
+}
+
+.ts-payment-modal .modal-title {
+    color: var(--ts-text);
+}
+
+.ts-payment-modal .btn-close {
+    filter: invert(1);
+    opacity: .7;
+}
+
+.ts-payment-modal .modal-body {
+    background: var(--ts-surface);
+}
+
+.ts-payment-eyebrow {
+    color: var(--ts-primary);
+}
+
+.ts-payment-description {
+    color: var(--ts-text-secondary);
+}
+
+.ts-payment-summary {
+    background: var(--ts-surface-light);
+    border: 1px solid var(--ts-border);
+}
+
+.ts-payment-summary span {
+    color: var(--ts-text-secondary);
+}
+
+.ts-payment-summary strong {
+    color: var(--ts-primary);
+}
+
+.ts-payment-section-title {
+    color: var(--ts-text);
+}
+
+.ts-payment-modal .form-label {
+    color: var(--ts-text-secondary);
+}
+
+.ts-payment-modal .form-control {
+    background: var(--ts-bg);
+    color: var(--ts-text);
+    border: 1px solid var(--ts-border-light);
+}
+
+.ts-payment-modal .form-control::placeholder {
+    color: var(--ts-text-muted);
+}
+
+.ts-payment-modal .form-control:focus {
+    background: var(--ts-bg-alt);
+    color: var(--ts-text);
+    border-color: var(--ts-primary);
+    box-shadow: 0 0 0 3px var(--ts-primary-soft);
+}
+
+.ts-payment-modal .form-control.is-invalid {
+    border-color: #dc6464;
+}
+
+.ts-payment-modal .invalid-feedback {
+    color: #ff8585;
+}
+
+.ts-payment-notice {
+    background: var(--ts-primary-soft);
+    color: var(--ts-text-secondary);
+    border: 1px solid rgba(69, 169, 214, .15);
+}
+
+.ts-payment-notice i {
+    color: var(--ts-primary);
+}
+
+.ts-payment-confirm {
+    background: var(--ts-primary);
+    color: #fff;
+    border-radius: var(--ts-radius-sm);
+}
+
+.ts-payment-confirm:hover {
+    background: var(--ts-primary-hover);
+    color: #fff;
+}
+
+.ts-payment-modal .btn-outline-secondary {
+    color: var(--ts-text-secondary);
+    border-color: var(--ts-border-light);
+}
+
+.ts-payment-modal .btn-outline-secondary:hover {
+    background: var(--ts-surface-light);
+    color: var(--ts-text);
+    border-color: var(--ts-primary);
+}
+
+.ts-payment-modal .alert-danger {
+    background: rgba(220, 80, 80, .12);
+    color: #ff9999;
+    border-color: rgba(220, 80, 80, .3);
+}
+
+.ts-payment-modal .alert-success {
+    background: rgba(85, 184, 149, .12);
+    color: var(--ts-success);
+    border-color: rgba(85, 184, 149, .3);
+}
+
+
+/* PURCHASED PRODUCTS */
+
+.ts-purchased-product {
+    background: var(--ts-surface);
+    border: 1px solid var(--ts-border);
+    border-radius: var(--ts-radius);
+}
+
+.ts-purchased-product:hover {
+    background: var(--ts-surface-light);
+    border-color: var(--ts-primary);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .2);
+}
+
+.ts-purchased-product-info h5 {
+    color: var(--ts-text);
+}
+
+.ts-purchased-product-info span {
+    color: var(--ts-text-muted);
+}
+
+.ts-purchased-status {
+    background: rgba(85, 184, 149, .12);
+    color: var(--ts-success);
+    border: 1px solid rgba(85, 184, 149, .2);
+}
+
+
+/* PRODUCTS PAGE HEADER */
+
+.ts-cart-card-header {
+    background: var(--ts-bg-alt);
+}
+
+.ts-cart-count {
+    background: var(--ts-primary-soft);
+    color: var(--ts-primary);
+    border: 1px solid rgba(69, 169, 214, .15);
+}
+
+
+/* EMPTY STATE */
+
+.ts-cart-empty-icon {
+    background: var(--ts-surface-light);
+    border-color: var(--ts-border);
+    color: var(--ts-primary);
+}
