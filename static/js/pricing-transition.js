@@ -462,25 +462,130 @@
 
     if (planModalElement) {
 
-        const planModal = new bootstrap.Modal(
-            planModalElement
-        );
+        const planModal = new bootstrap.Modal(planModalElement);
+        const modalName = planModalElement.querySelector('[data-modal-plan-name]');
+        const modalDescription = planModalElement.querySelector('[data-modal-plan-description]');
+        const modalPrice = planModalElement.querySelector('[data-modal-plan-price]');
+        const modalPeriod = planModalElement.querySelector('[data-modal-plan-period]');
+        const modalFeatures = planModalElement.querySelector('[data-modal-plan-features]');
 
-        const modalName = planModalElement.querySelector(
-            '[data-modal-plan-name]'
-        );
+    // Funzionalità associate ai singoli piani
+    const planFeatures = {
 
-        const modalDescription = planModalElement.querySelector(
-            '[data-modal-plan-description]'
-        );
+        'TechApp Basic': [
+            {
+                title: 'Compilazione rapporti',
+                description: 'Compilazione semplice e digitale dei rapporti di lavoro.'
+            },
+            {
+                title: 'Documenti PDF',
+                description: 'Creazione e salvataggio di documenti tecnici in formato digitale.'
+            },
+            {
+                title: 'Archivio interventi',
+                description: 'Conservazione dei dati principali direttamente sul dispositivo.'
+            },
+            {
+                title: 'Firma elettronica',
+                description: 'Possibilità di utilizzare una firma elettronica personale.'
+            },
+            {
+                title: 'Integrazione email',
+                description: 'Invio automatico di documenti tramite email.'
+            },
+            {
+                title: 'Anagrafica impianti',
+                description: 'Registrazione delle informazioni relative agli impianti gestiti.'
+            },
+            {
+                title: 'Scansione codici QR',
+                description: 'Scanner integrato di QR code e codici a barre.'
+            }
+        ],
 
-        const modalPrice = planModalElement.querySelector(
-            '[data-modal-plan-price]'
-        );
+        'TechApp Premium': [
+            {
+                title: 'Integrazione con Basic',
+                description: 'Accesso a tutte le funzionalità offerte dal piano TechApp Basic.'
+            },
+            {
+                title: 'Modalità offline',
+                description: 'Accesso alle principali funzionalità anche senza connessione Internet.'
+            },
+            {
+                title: 'Gestione avanzata interventi',
+                description: 'Pianificazione e monitoraggio delle attività con strumenti di gestione avanzati.'
+            },
+            {
+                title: 'Aggiornamenti app prioritari',
+                description: 'Possibilità di ottenere ogni aggiornamento prima del rilascio.'
+            },
+            {
+                title: 'Caricamento foto e media',
+                description: 'Archvio di foto, video e audio con algoritmi di elaborazione e categorizzazione.'
+            },
+            {
+                title: 'Promemoria automatici',
+                description: 'Notifiche e promemoria per manutenzioni e scadenze importanti.'
+            },
+            {
+                title: 'Panoramica manutenzioni',
+                description: 'Elenco avanzato di manutenzioni periodiche e straordinarie con tempi e priorità.'
+            },
+            {
+                title: 'Gestione libretti impianto',
+                description: 'Archiviazione e consultazione della documentazione relativa agli impianti.'
+            },
+            {
+                title: 'Sincronizzazione dati automatica',
+                description: 'Aggiornamento delle informazioni tra i dispositivi utilizzati.'
+            }
+        ],
 
-        const modalPeriod = planModalElement.querySelector(
-            '[data-modal-plan-period]'
-        );
+        'TechApp Complete': [
+            {
+                title: 'Integrazione con Basic e Premium',
+                description: 'Accesso a tutte le funzionalità offerte dal piano TechApp Basic e TechApp Premium.'
+            },
+            {
+                title: 'Dashboard aziendale',
+                description: 'Panoramica centralizzata delle attività e delle informazioni aziendali.'
+            },
+            {
+                title: 'Gestione multiutente',
+                description: 'Possibilità di gestire più collaboratori all\'interno della stessa piattaforma.'
+            },
+            {
+                title: 'Assegnazioni interventi',
+                description: 'Assegnazione rapida e diretta di tecnici o squadre per interventi mirati.'
+            },
+            {
+                title: 'Gestione di squadre multiple',
+                description: 'Possibilità di gestire più squadre di intervento contemporaneamente.'
+            },
+            {
+                title: 'Gestione clienti centralizzata',
+                description: 'Archivio condiviso per organizzare e consultare le informazioni dei clienti.'
+            },            
+            {
+                title: 'Gestione ferie e permessi',
+                description: 'Gestione di ferie e permessi dei dipendenti con calendario e agenda automatici.'
+            },
+            {
+                title: 'Reportistica avanzata',
+                description: 'Strumenti per consultare riepiloghi e statistiche delle attività.'
+            },
+            {
+                title: 'Esportazioni avanzata di dati',
+                description: 'Funzionalità per esportare dati e statistiche in ogni formato con compressione ad alta qualità.'
+            },
+            {
+                title: 'Supporto prioritario',
+                description: 'Canale di assistenza dedicato per le esigenze aziendali.'
+            }
+        ]
+
+    };
 
         // Event delegation: funziona per tutte le card
         stage.addEventListener('click', event => {
@@ -521,6 +626,28 @@
             modalDescription.textContent = description;
             modalPrice.textContent = price;
             modalPeriod.textContent = period;
+
+
+            // Recupera le funzionalità del piano selezionato
+            const features = planFeatures[name] || [];
+
+
+            // Genera dinamicamente le funzionalità
+            modalFeatures.innerHTML = features.map(feature => `
+
+                <div class="ts-modal-service">
+
+                    <i class="bi bi-check-circle-fill"></i>
+
+                    <div>
+                        <strong>${feature.title}</strong>
+                        <p>${feature.description}</p>
+                    </div>
+
+                </div>
+
+            `).join('');
+
 
             // Apre il modal
             planModal.show();
