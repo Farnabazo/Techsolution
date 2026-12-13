@@ -55,6 +55,7 @@ body.ts-site {
     font-size: 16px;
     line-height: 1.7;
     overflow-x: hidden;
+    overflow-x: clip;
 }
 
 .ts-site * {
@@ -634,16 +635,23 @@ body.ts-site {
     }
 
     #abbonamenti .row.justify-content-center {
-        gap: 1rem;
+        gap: 0;
+        margin-left: 0;
+        margin-right: 0;
     }
 
     #abbonamenti .row.justify-content-center > .col-auto {
         order: 2;
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
     }
 
     #abbonamenti .row.justify-content-center > .col-md-8 {
         order: 1;
         width: 100%;
+        flex: 0 0 100%;
+        padding-left: 0;
+        padding-right: 0;
     }
 
     .ts-menu-toggle {
@@ -810,8 +818,18 @@ body.ts-site {
 /* Responsive */
 @media (max-width: 575.98px) {
 
-    .ts-plan-modal {
-        margin: 0.75rem;
+    .ts-plan-modal,
+    .ts-add-cart-modal {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        margin: 0 !important;
+    }
+
+    .ts-plan-modal .modal-dialog,
+    .ts-add-cart-modal .modal-dialog {
+        width: auto;
+        max-width: none;
+        margin: .75rem;
     }
 
     .ts-plan-modal .modal-header,
@@ -1271,5 +1289,18 @@ body.ts-site {
 
     .ts-add-cart-modal .modal-title {
         font-size: 1.4rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .ts-site .row.g-5 {
+        --bs-gutter-x: 1.5rem;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .ts-site .row.g-5 > [class*="col-"] {
+        padding-left: 0;
+        padding-right: 0;
     }
 }

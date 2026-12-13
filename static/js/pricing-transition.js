@@ -382,10 +382,7 @@
     }
 
     function refreshMode() {
-        if (
-            mobileQuery.matches ||
-            reducedMotionQuery.matches
-        ) {
+        if (reducedMotionQuery.matches) {
             setStaticMode();
         } else {
             setAnimatedMode();

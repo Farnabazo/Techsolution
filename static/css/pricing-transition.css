@@ -125,7 +125,7 @@
 }
 
 /* Tablet e smartphone */
-@media (max-width: 767.98px) {
+/* @media (max-width: 767.98px) {
     .ts-section--pricing.ts-pricing-transition,
     .ts-section--pricing.ts-pricing-transition-static {
         min-height: auto;
@@ -145,7 +145,7 @@
         opacity: 1;
         transform: none;
     }
-}
+} */
 
 /* Accessibilità */
 @media (prefers-reduced-motion: reduce) {
